@@ -23,6 +23,23 @@ controller_manager:
     ets_state_broadcaster:
       type: external_torque_sensor_broadcaster/ExternalTorqueSensorBroadcaster
 
+
+iiwa_arm_trajectory_controller:
+  ros__parameters:
+    joints:
+      - joint_a1
+      - joint_a2
+      - joint_a3
+      - joint_a4
+      - joint_a5
+      - joint_a6
+      - joint_a7
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+
 iiwa_arm_controller:
   ros__parameters:
     command_interfaces:
