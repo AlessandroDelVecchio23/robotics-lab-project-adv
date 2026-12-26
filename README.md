@@ -13,3 +13,4 @@ I pacchetti ROS 2 sviluppati per il progetto andranno in `src/`. Le cartelle gen
 ## Riferimenti
 
 - [Specifica e piano di progetto](https://chatgpt.com/space/page_54fb794fd72081a481fec87498e05646)
+# robotics-lab-project-adv
