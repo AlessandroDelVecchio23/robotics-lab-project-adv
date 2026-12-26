@@ -27,7 +27,8 @@
     <xacro:property name="shelf_x" value="0.080"/>
     <xacro:property name="shelf_y" value="0.055"/>
     <xacro:property name="plate_x" value="0.060"/>
-    <xacro:property name="plate_z" value="0.060"/>
+    <xacro:property name="mount_rise" value="0.050"/>
+    <xacro:property name="foot_clearance" value="0.001"/>
     <xacro:property name="bracket_thickness" value="0.008"/>
 
     <!-- Two shallow ramps model the smoothed entrances with primitive
@@ -44,9 +45,14 @@
     <xacro:property name="edge_y" value="${width/2 + edge_thickness/2}"/>
     <xacro:property name="edge_z" value="${edge_height/2}"/>
     <xacro:property name="shelf_y_center" value="${width/2 + shelf_y/2}"/>
-    <xacro:property name="shelf_z_center" value="${-bracket_thickness/2}"/>
+    <!-- Keep the underside of both bracket pieces above the deck underside. -->
+    <xacro:property name="bracket_bottom" value="${-thickness + foot_clearance}"/>
+    <xacro:property name="shelf_z_center" value="${bracket_bottom + bracket_thickness/2}"/>
     <xacro:property name="plate_y_center" value="${width/2 + shelf_y + bracket_thickness/2}"/>
-    <xacro:property name="plate_z_center" value="${plate_z/2 - bracket_thickness}"/>
+    <xacro:property name="mount_z" value="${0.022 + mount_rise}"/>
+    <xacro:property name="plate_top" value="${mount_z + 0.030}"/>
+    <xacro:property name="plate_z" value="${plate_top - bracket_bottom}"/>
+    <xacro:property name="plate_z_center" value="${(plate_top + bracket_bottom)/2}"/>
 
     <xacro:property name="deck_mass" value="${density*deck_length*width*thickness}"/>
     <xacro:property name="ramp_mass" value="${density*ramp_length*width*ramp_thickness}"/>
@@ -118,7 +124,7 @@
     <joint name="${prefix}platform_mount" type="fixed">
       <parent link="${prefix}tool0"/>
       <child link="${prefix}platform_center"/>
-      <origin xyz="0 ${-plate_z_center} ${plate_y_center + bracket_thickness/2 - wrist_face_offset}"
+      <origin xyz="0 ${-mount_z} ${plate_y_center + bracket_thickness/2 - wrist_face_offset}"
               rpy="${-pi/2} 0 0"/>
     </joint>
   </xacro:macro>
