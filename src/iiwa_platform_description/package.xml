@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>iiwa_platform_description</name>
+  <version>0.1.0</version>
+  <description>Parametric transfer platform for the Robotics Lab iiwa.</description>
+  <maintainer email="aledelvecchio.dv@gmail.com">Alessandro Del Vecchio</maintainer>
+  <license>TODO: choose a license</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>iiwa_bringup</exec_depend>
+  <exec_depend>iiwa_description</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>
