@@ -21,6 +21,14 @@
     </collision>
   </xacro:macro>
 
+  <xacro:macro name="aruco_black_run" params="name x y z cell row start count">
+    <visual name="${name}">
+      <origin xyz="${x + (start + count/2 - 3)*cell} ${y} ${z + (2.5 - row)*cell}" rpy="0 0 0"/>
+      <geometry><box size="${count*cell} 0.0004 ${cell}"/></geometry>
+      <material name="aruco_black"><color rgba="0.006 0.006 0.006 1"/></material>
+    </visual>
+  </xacro:macro>
+
   <xacro:macro name="transfer_platform" params="prefix length width thickness edge_height">
     <xacro:property name="density" value="2700.0"/>
     <xacro:property name="edge_thickness" value="0.003"/>
@@ -79,6 +87,11 @@
     <xacro:property name="plate_dy" value="${plate_y_center - cy}"/>
     <xacro:property name="plate_dz" value="${plate_z_center - cz}"/>
 
+    <!-- The marker lies on the face of the flange that looks across the deck. -->
+    <xacro:property name="aruco_y" value="${plate_y_center - bracket_thickness/2}"/>
+    <xacro:property name="aruco_z" value="${plate_top - 0.033}"/>
+    <xacro:property name="aruco_cell" value="0.0075"/>
+
     <link name="${prefix}platform_center">
       <inertial>
         <origin xyz="0 ${cy} ${cz}" rpy="0 0 0"/>
@@ -117,7 +130,41 @@
         xyz="0 ${shelf_y_center} ${shelf_z_center}" rpy="0 0 0" color="0.27 0.31 0.36 1"/>
       <xacro:platform_box name="bracket_flange" size="${plate_x} ${bracket_thickness} ${plate_z}"
         xyz="0 ${plate_y_center} ${plate_z_center}" rpy="0 0 0" color="0.27 0.31 0.36 1"/>
+      <!-- Thin marking on the existing flange, with a quiet zone around the 45 mm code. -->
+      <visual name="p0_aruco_white">
+        <origin xyz="0 ${aruco_y - 0.0003} ${aruco_z}" rpy="0 0 0"/>
+        <geometry><box size="0.058 0.0006 0.058"/></geometry>
+        <material name="aruco_white"><color rgba="1 1 1 1"/></material>
+      </visual>
+      <!-- DICT_4X4_50 ID 12, including the one-cell black border. -->
+      <xacro:aruco_black_run name="p0_aruco_0_0" x="0" y="${aruco_y - 0.0008}" z="${aruco_z}"
+        cell="${aruco_cell}" row="0" start="0" count="6"/>
+      <xacro:aruco_black_run name="p0_aruco_1_0" x="0" y="${aruco_y - 0.0008}" z="${aruco_z}"
+        cell="${aruco_cell}" row="1" start="0" count="6"/>
+      <xacro:aruco_black_run name="p0_aruco_2_0" x="0" y="${aruco_y - 0.0008}" z="${aruco_z}"
+        cell="${aruco_cell}" row="2" start="0" count="1"/>
+      <xacro:aruco_black_run name="p0_aruco_2_4" x="0" y="${aruco_y - 0.0008}" z="${aruco_z}"
+        cell="${aruco_cell}" row="2" start="4" count="2"/>
+      <xacro:aruco_black_run name="p0_aruco_3_0" x="0" y="${aruco_y - 0.0008}" z="${aruco_z}"
+        cell="${aruco_cell}" row="3" start="0" count="1"/>
+      <xacro:aruco_black_run name="p0_aruco_3_2" x="0" y="${aruco_y - 0.0008}" z="${aruco_z}"
+        cell="${aruco_cell}" row="3" start="2" count="1"/>
+      <xacro:aruco_black_run name="p0_aruco_3_5" x="0" y="${aruco_y - 0.0008}" z="${aruco_z}"
+        cell="${aruco_cell}" row="3" start="5" count="1"/>
+      <xacro:aruco_black_run name="p0_aruco_4_0" x="0" y="${aruco_y - 0.0008}" z="${aruco_z}"
+        cell="${aruco_cell}" row="4" start="0" count="2"/>
+      <xacro:aruco_black_run name="p0_aruco_4_5" x="0" y="${aruco_y - 0.0008}" z="${aruco_z}"
+        cell="${aruco_cell}" row="4" start="5" count="1"/>
+      <xacro:aruco_black_run name="p0_aruco_5_0" x="0" y="${aruco_y - 0.0008}" z="${aruco_z}"
+        cell="${aruco_cell}" row="5" start="0" count="6"/>
     </link>
+
+    <link name="${prefix}p0_aruco_frame"/>
+    <joint name="${prefix}p0_aruco_joint" type="fixed">
+      <parent link="${prefix}platform_center"/>
+      <child link="${prefix}p0_aruco_frame"/>
+      <origin xyz="0 ${aruco_y - 0.001} ${aruco_z}" rpy="${pi/2} 0 0"/>
+    </joint>
 
     <!-- The wrist mesh face is at 150.9 mm along link_7 +z, 3.1 mm behind tool0. -->
     <xacro:property name="wrist_face_offset" value="0.0031"/>
