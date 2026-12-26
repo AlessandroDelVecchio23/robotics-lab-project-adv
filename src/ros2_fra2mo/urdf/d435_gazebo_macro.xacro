@@ -1,40 +1,54 @@
 <?xml version="1.0"?>
 <robot name="d435_gazebo_macro" xmlns:xacro="http://ros.org/wiki/xacro">
-  <xacro:include filename="$(find realsense2_description)/urdf/_d435.urdf.xacro" />
-  
   <xacro:macro name="d435_gazebo_sensor" params="parent">
-    <xacro:sensor_d435 parent="${parent}" use_nominal_extrinsics="true" add_plug="false" use_mesh="true">
-      <origin xyz="0 0 0" rpy="0 0 0" />
-    </xacro:sensor_d435>
+    <!-- The simulated RGB-D sensor uses the existing forward-facing mount. -->
+    <!-- Keep the decorative geometry behind the optical origin. -->
+    <link name="d435_housing">
+      <visual name="d435_body">
+        <origin xyz="-0.015 0 -0.002"/>
+        <geometry><box size="0.024 0.026 0.022"/></geometry>
+        <material name="D435Housing">
+          <color rgba="0.62 0.65 0.68 1"/>
+        </material>
+      </visual>
+      <visual name="d435_lens">
+        <origin xyz="-0.0015 0 0" rpy="0 ${pi/2} 0"/>
+        <geometry><cylinder radius="0.0045" length="0.0025"/></geometry>
+        <material name="D435Lens">
+          <color rgba="0.72 0.035 0.045 1"/>
+        </material>
+      </visual>
+    </link>
+    <joint name="d435_housing_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="d435_housing"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+    <link name="camera_color_optical_frame"/>
+    <joint name="d435_color_optical_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="camera_color_optical_frame"/>
+      <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+    </joint>
     <gazebo reference="${parent}">
-      <sensor type="depth_camera" name="depth_camera">
+      <sensor type="rgbd_camera" name="d435">
+        <topic>/fra2mo/camera</topic>
+        <ignition_frame_id>camera_color_optical_frame</ignition_frame_id>
         <always_on>true</always_on>
-        <update_rate>30.0</update_rate>
+        <update_rate>30</update_rate>
         <camera>
           <horizontal_fov>1.3962634</horizontal_fov>
           <image>
-            <format>BGR8</format>
+            <format>R8G8B8</format>
             <width>640</width>
             <height>480</height>
           </image>
           <clip>
-            <near>0.01</near>
-            <far>100</far>
+            <near>0.05</near>
+            <far>10</far>
           </clip>
         </camera>
-        <plugin name="GazeboRosDepthCamera" filename="libgazebo_ros_depth_camera.so">
-          <ros>
-            <namespace>/</namespace>
-            <remapping>~/depth/image_raw:=/depth_camera/image_raw</remapping>
-            <remapping>~/depth/camera_info:=/depth_camera/camera_info</remapping>
-            <remapping>~/points:=/depth/points</remapping>
-          </ros>
-          <update_rate>30.0</update_rate>
-          <camera_name>depth_camera</camera_name>
-          <frame_name>camera_depth_optical_frame</frame_name>
-        </plugin>
       </sensor>
     </gazebo>
   </xacro:macro>
 </robot>
-

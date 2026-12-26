@@ -3,7 +3,7 @@
 
   <!--<xacro:include filename="$(find ros2_fra2mo)/urdf/utility_macro.xacro" />-->
 
-  <xacro:macro name="lidar_gazebo_sensor" params="parent">
+  <xacro:macro name="lidar_gazebo_sensor" params="parent load_sensors_system:=true">
 
     <link name="laser_frame">
       <inertial>
@@ -73,9 +73,12 @@
     </plugin>  
   </gazebo>-->
 
-  <gazebo>
-  <plugin filename="ignition-gazebo-sensors-system" name="gz::sim::systems::Sensors" />
-  </gazebo>
+    <!-- Worlds that already load Sensors can disable the model instance. -->
+    <xacro:if value="${load_sensors_system}">
+      <gazebo>
+        <plugin filename="ignition-gazebo-sensors-system" name="gz::sim::systems::Sensors"/>
+      </gazebo>
+    </xacro:if>
 
   </xacro:macro>
 </robot>

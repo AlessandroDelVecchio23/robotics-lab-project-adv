@@ -29,7 +29,9 @@
         <geometry>
           <mesh filename="file://$(find ros2_fra2mo)/meshes/rl_fra2mo_body.stl" scale="0.001 0.001 0.001" />
         </geometry>
-        <material name="Blue" />
+        <material name="MatteBurgundy">
+          <color rgba="0.36 0.09 0.16 1.0"/>
+        </material>
         <origin xyz="0 0 0" rpy="0 0 0" />
       </visual>
       <!-- Collision properties -->
@@ -118,10 +120,11 @@
       <limit effort="100" velocity="100" />
       <dynamics damping="0.5" friction="0.01" />
     </joint>
+    <!-- The 26 mm housing sits on the 41.3 mm LiDAR body. -->
     <joint name="d435_joint" type="fixed">
-      <parent link="base_link" />
+      <parent link="lidar_link" />
       <child link="d435_link" />
-      <origin xyz="0.090925 0.0 0.06670" rpy="0 0 0" />
+      <origin xyz="0 0 0.0543" rpy="0 0 0" />
     </joint>
     <joint name="lidar_joint" type="fixed">
       <parent link="base_link" />
@@ -130,9 +133,6 @@
     </joint>
 
     <!-- Gazebo Material Assignments 
-    <gazebo reference="base_link">
-      <material>Gazebo/Blue</material>
-    </gazebo>
     <gazebo reference="left_wheel_link">
       <material>Gazebo/Black</material>
     </gazebo>

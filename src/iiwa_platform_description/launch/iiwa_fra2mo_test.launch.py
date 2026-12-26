@@ -16,7 +16,11 @@ def generate_launch_description():
     rover_xacro = PathJoinSubstitution([
         FindPackageShare("ros2_fra2mo"), "urdf", "fra2mo.urdf.xacro",
     ])
-    rover_description = ParameterValue(Command(["xacro ", rover_xacro]), value_type=str)
+    # two_level_test already provides the Sensors system for both devices.
+    rover_description = ParameterValue(
+        Command(["xacro ", rover_xacro, " load_lidar_sensors_system:=false"]),
+        value_type=str,
+    )
 
     return LaunchDescription([
         IncludeLaunchDescription(PythonLaunchDescriptionSource(iiwa_launch)),
@@ -46,10 +50,15 @@ def generate_launch_description():
             arguments=[
                 "/cmd_vel@geometry_msgs/msg/Twist]ignition.msgs.Twist",
                 "/model/fra2mo/odometry@nav_msgs/msg/Odometry[ignition.msgs.Odometry",
+                "/lidar@sensor_msgs/msg/LaserScan[ignition.msgs.LaserScan",
+                "/fra2mo/camera/image@sensor_msgs/msg/Image[ignition.msgs.Image",
+                "/fra2mo/camera/camera_info@sensor_msgs/msg/CameraInfo[ignition.msgs.CameraInfo",
             ],
             remappings=[
                 ("/cmd_vel", "/fra2mo/cmd_vel"),
                 ("/model/fra2mo/odometry", "/fra2mo/odom"),
+                ("/lidar", "/fra2mo/scan"),
+                ("/fra2mo/camera/image", "/fra2mo/camera/image_raw"),
             ],
             output="screen",
         ),
