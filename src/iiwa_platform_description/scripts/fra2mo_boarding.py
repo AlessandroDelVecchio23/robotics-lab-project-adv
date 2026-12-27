@@ -8,10 +8,15 @@ from time import monotonic
 import cv2
 import numpy as np
 import rclpy
+from action_msgs.msg import GoalStatus
 from geometry_msgs.msg import Twist
+from iiwa_platform_description.action import TransferLevel
+from nav_msgs.msg import Odometry
+from rclpy.action import ActionClient
 from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from sensor_msgs.msg import CameraInfo, Image
+from std_msgs.msg import String
 
 
 class Boarding(Node):
@@ -45,6 +50,73 @@ class Boarding(Node):
         self.create_subscription(Image, "/fra2mo/camera/image_raw", self.on_image,
                                  qos_profile_sensor_data)
         self.create_timer(0.1, self.check_timeouts)
+        self.transfer_on_board = self.declare_parameter("transfer_on_board", False).value
+        if self.transfer_on_board:
+            self.platform_state = "UNKNOWN"
+            self.stopped_since = None
+            self.last_odom = None
+            self.transfer = ActionClient(self, TransferLevel, "/iiwa/transfer_level")
+            self.create_subscription(
+                String, "/iiwa/platform_state", self.on_platform_state,
+                QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL),
+            )
+            self.create_subscription(Odometry, "/fra2mo/odom", self.on_odom,
+                                     qos_profile_sensor_data)
+
+
+    def on_platform_state(self, message):
+        self.platform_state = message.data
+
+    def on_odom(self, message):
+        now = monotonic()
+        twist = message.twist.twist
+        if self.last_odom is None or now - self.last_odom > 1.5:
+            self.stopped_since = None
+        self.last_odom = now
+        if max(abs(twist.linear.x), abs(twist.angular.z)) > 0.008:
+            self.stopped_since = None
+        elif self.stopped_since is None:
+            self.stopped_since = now
+
+    def hold_until(self, ready, timeout):
+        deadline = monotonic() + timeout
+        while rclpy.ok() and monotonic() < deadline:
+            self.drive.publish(Twist())
+            rclpy.spin_once(self, timeout_sec=0.1)
+            if ready():
+                return True
+        return False
+
+    def wait_for_p0(self):
+        return self.hold_until(
+            lambda: self.platform_state == "AT_P0" and self.transfer.server_is_ready(), 12
+        )
+
+    def request_transfer(self):
+        def ready():
+            now = monotonic()
+            return (self.platform_state == "AT_P0" and self.stopped_since is not None
+                    and now - self.stopped_since >= 0.5 and now - self.last_odom < 1.5)
+
+        if not self.hold_until(ready, 12):
+            self.get_logger().error("P0 or stationary rover could not be confirmed")
+            return False
+        goal = TransferLevel.Goal(source_level="P0", target_level="P1")
+        self.get_logger().info("Rover stopped on board; requesting P0 to P1")
+        future = self.transfer.send_goal_async(goal)
+        if not self.hold_until(future.done, 8) or not future.result().accepted:
+            self.get_logger().error("iiwa did not accept the transfer")
+            return False
+        future = future.result().get_result_async()
+        if not self.hold_until(future.done, 195):
+            self.get_logger().error("Transfer did not finish in time")
+            return False
+        result = future.result()
+        if result.status == GoalStatus.STATUS_SUCCEEDED and result.result.platform_state == "AT_P1":
+            self.get_logger().info("P1 reached; rover remains stopped on the platform")
+            return True
+        self.get_logger().error(result.result.message)
+        return False
 
     def on_info(self, message):
         if message.k[0] > 0 and message.k[4] > 0:
@@ -152,8 +224,13 @@ def main():
     rclpy.init()
     node = Boarding()
     try:
+        if node.transfer_on_board and not node.wait_for_p0():
+            node.finish(False, "Platform at P0 not confirmed")
+        node.started = monotonic()
         while rclpy.ok() and node.result is None:
             rclpy.spin_once(node, timeout_sec=0.1)
+        if node.result and node.transfer_on_board:
+            node.result = node.request_transfer()
     finally:
         if rclpy.ok():
             node.drive.publish(Twist())

@@ -2,9 +2,18 @@ cmake_minimum_required(VERSION 3.8)
 project(iiwa_platform_description)
 
 find_package(ament_cmake REQUIRED)
+find_package(rosidl_default_generators REQUIRED)
+
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "action/TransferLevel.action"
+)
 
 install(DIRECTORY launch urdf worlds materials config DESTINATION share/${PROJECT_NAME})
 
-install(PROGRAMS scripts/fra2mo_boarding.py DESTINATION lib/${PROJECT_NAME})
+install(PROGRAMS
+  scripts/fra2mo_boarding.py
+  scripts/iiwa_transfer_server.py
+  DESTINATION lib/${PROJECT_NAME}
+)
 
 ament_package()

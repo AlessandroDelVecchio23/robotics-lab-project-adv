@@ -6,6 +6,15 @@
   <maintainer email="aledelvecchio.dv@gmail.com">Alessandro Del Vecchio</maintainer>
   <license>TODO: choose a license</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>rosidl_default_generators</buildtool_depend>
+  <exec_depend>action_msgs</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>control_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>rosidl_default_runtime</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>trajectory_msgs</exec_depend>
+  <member_of_group>rosidl_interface_packages</member_of_group>
   <exec_depend>iiwa_bringup</exec_depend>
   <exec_depend>iiwa_description</exec_depend>
   <exec_depend>launch</exec_depend>

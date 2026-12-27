@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Transfer a stationary rover from P0 to P1 using the iiwa trajectory action."""
+
+from pathlib import Path
+from threading import Event, Lock
+from time import monotonic
+
+import rclpy
+import yaml
+from action_msgs.msg import GoalStatus
+from ament_index_python.packages import get_package_share_directory
+from control_msgs.action import FollowJointTrajectory
+from iiwa_platform_description.action import TransferLevel
+from nav_msgs.msg import Odometry
+from rclpy.action import ActionClient, ActionServer, GoalResponse
+from rclpy.callback_groups import ReentrantCallbackGroup
+from rclpy.executors import MultiThreadedExecutor
+from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
+from sensor_msgs.msg import JointState
+from std_msgs.msg import String
+from trajectory_msgs.msg import JointTrajectoryPoint
+
+
+JOINTS = [f"joint_a{index}" for index in range(1, 8)]
+
+
+class TransferServer(Node):
+    def __init__(self):
+        super().__init__("iiwa_transfer_server")
+        config = Path(get_package_share_directory("iiwa_platform_description")) / "config"
+        with (config / "iiwa_transfer_trajectory.yaml").open() as stream:
+            self.plan = yaml.safe_load(stream)
+        self.group = ReentrantCallbackGroup()
+        self.lock = Lock()
+        self.arm = None
+        self.rover = None
+        self.busy = False
+        self.state = "UNKNOWN"
+        self.state_pub = self.create_publisher(
+            String, "/iiwa/platform_state",
+            QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL),
+        )
+        self.create_subscription(JointState, "/joint_states", self.on_arm,
+                                 qos_profile_sensor_data, callback_group=self.group)
+        self.create_subscription(Odometry, "/fra2mo/odom", self.on_rover,
+                                 qos_profile_sensor_data, callback_group=self.group)
+        self.drive_arm = ActionClient(
+            self, FollowJointTrajectory, "/iiwa_arm_trajectory_controller/follow_joint_trajectory",
+            callback_group=self.group,
+        )
+        self.server = ActionServer(
+            self, TransferLevel, "/iiwa/transfer_level", self.execute,
+            goal_callback=self.accept, callback_group=self.group,
+        )
+        self.create_timer(0.2, self.refresh_dock, callback_group=self.group)
+        self.state_pub.publish(String(data=self.state))
+
+    def on_arm(self, message):
+        if not all(name in message.name for name in JOINTS):
+            return
+        index = [message.name.index(name) for name in JOINTS]
+        with self.lock:
+            self.arm = ([message.position[i] for i in index],
+                        [message.velocity[i] for i in index], monotonic())
+
+    def on_rover(self, message):
+        twist = message.twist.twist
+        with self.lock:
+            self.rover = (abs(twist.linear.x), abs(twist.angular.z), monotonic())
+
+    def at(self, target):
+        if self.arm is None:
+            return False
+        positions, velocities, stamp = self.arm
+        return (monotonic() - stamp < 1.5
+                and max(abs(actual - desired) for actual, desired in zip(positions, target)) < 0.012
+                and max(map(abs, velocities)) < 0.025)
+
+    def publish_state(self, state):
+        if self.state != state:
+            self.state = state
+            self.state_pub.publish(String(data=state))
+
+    def refresh_dock(self):
+        with self.lock:
+            if not self.busy and self.state in ("UNKNOWN", "AT_P0"):
+                self.publish_state("AT_P0" if self.at(self.plan["p0"]) else "UNKNOWN")
+
+    def accept(self, request):
+        with self.lock:
+            if self.busy or (request.source_level, request.target_level) != ("P0", "P1"):
+                return GoalResponse.REJECT
+            if (not self.at(self.plan["p0"]) or self.rover is None
+                    or monotonic() - self.rover[2] > 1.5
+                    or max(self.rover[:2]) > 0.012 or not self.drive_arm.server_is_ready()):
+                return GoalResponse.REJECT
+            self.busy = True
+            return GoalResponse.ACCEPT
+
+    @staticmethod
+    def wait_result(future, timeout):
+        ready = Event()
+        future.add_done_callback(lambda _: ready.set())
+        if not ready.wait(timeout):
+            raise TimeoutError("iiwa controller response timed out")
+        return future.result()
+
+    def execute(self, handle):
+        arm_goal = None
+        final_state = "ERROR"
+        message = ""
+        try:
+            with self.lock:
+                self.publish_state("IN_TRANSIT")
+            goal = FollowJointTrajectory.Goal()
+            goal.trajectory.joint_names = JOINTS
+            for waypoint in self.plan["waypoints"]:
+                point = JointTrajectoryPoint()
+                point.positions = waypoint["positions"]
+                point.velocities = [0.0] * len(JOINTS)
+                point.time_from_start.sec = waypoint["time_from_start_s"]
+                goal.trajectory.points.append(point)
+
+            def feedback(_):
+                if handle.is_active:
+                    handle.publish_feedback(TransferLevel.Feedback(platform_state="IN_TRANSIT"))
+
+            arm_goal = self.wait_result(self.drive_arm.send_goal_async(goal, feedback_callback=feedback), 8)
+            if not arm_goal.accepted:
+                raise RuntimeError("The iiwa controller rejected the trajectory")
+            outcome = self.wait_result(arm_goal.get_result_async(), 180)
+            if outcome.status != GoalStatus.STATUS_SUCCEEDED or outcome.result.error_code:
+                raise RuntimeError("The iiwa trajectory did not complete successfully")
+            with self.lock:
+                if not self.at(self.plan["waypoints"][-1]["positions"]):
+                    raise RuntimeError("The iiwa has not settled at P1")
+            final_state = "AT_P1"
+            message = "Transfer P0 to P1 complete"
+        except (RuntimeError, TimeoutError) as error:
+            message = str(error)
+            if arm_goal is not None and arm_goal.accepted:
+                arm_goal.cancel_goal_async()
+        finally:
+            with self.lock:
+                self.publish_state(final_state)
+                self.busy = False
+
+        if final_state == "AT_P1":
+            handle.succeed()
+        else:
+            handle.abort()
+            self.get_logger().error(message)
+        return TransferLevel.Result(platform_state=final_state, message=message)
+
+
+def main():
+    rclpy.init()
+    node = TransferServer()
+    executor = MultiThreadedExecutor(num_threads=3)
+    executor.add_node(node)
+    try:
+        executor.spin()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        executor.shutdown()
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == "__main__":
+    main()
