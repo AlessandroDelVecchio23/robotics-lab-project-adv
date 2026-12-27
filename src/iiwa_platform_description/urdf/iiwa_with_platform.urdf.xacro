@@ -130,12 +130,6 @@
         xyz="0 ${shelf_y_center} ${shelf_z_center}" rpy="0 0 0" color="0.27 0.31 0.36 1"/>
       <xacro:platform_box name="bracket_flange" size="${plate_x} ${bracket_thickness} ${plate_z}"
         xyz="0 ${plate_y_center} ${plate_z_center}" rpy="0 0 0" color="0.27 0.31 0.36 1"/>
-      <!-- Thin marking on the existing flange, with a quiet zone around the 45 mm code. -->
-      <visual name="p0_aruco_white">
-        <origin xyz="0 ${aruco_y - 0.0003} ${aruco_z}" rpy="0 0 0"/>
-        <geometry><box size="0.058 0.0006 0.058"/></geometry>
-        <material name="aruco_white"><color rgba="1 1 1 1"/></material>
-      </visual>
       <!-- DICT_4X4_50 ID 12, including the one-cell black border. -->
       <xacro:aruco_black_run name="p0_aruco_0_0" x="0" y="${aruco_y - 0.0008}" z="${aruco_z}"
         cell="${aruco_cell}" row="0" start="0" count="6"/>
@@ -158,6 +152,29 @@
       <xacro:aruco_black_run name="p0_aruco_5_0" x="0" y="${aruco_y - 0.0008}" z="${aruco_z}"
         cell="${aruco_cell}" row="5" start="0" count="6"/>
     </link>
+
+    <!-- A dedicated visual-only link gives the white ink its own Gazebo material. -->
+    <link name="${prefix}p0_aruco_white_surface">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><box size="0.058 0.0006 0.058"/></geometry>
+        <material name="aruco_white"><color rgba="1 1 1 1"/></material>
+      </visual>
+    </link>
+    <joint name="${prefix}p0_aruco_white_surface_joint" type="fixed">
+      <parent link="${prefix}platform_center"/>
+      <child link="${prefix}p0_aruco_white_surface"/>
+      <origin xyz="0 ${aruco_y - 0.0003} ${aruco_z}" rpy="0 0 0"/>
+    </joint>
+    <gazebo reference="${prefix}p0_aruco_white_surface">
+      <visual>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>0.7 0.7 0.7 1</emissive>
+        </material>
+      </visual>
+    </gazebo>
 
     <link name="${prefix}p0_aruco_frame"/>
     <joint name="${prefix}p0_aruco_joint" type="fixed">

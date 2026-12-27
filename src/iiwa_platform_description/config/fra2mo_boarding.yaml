@@ -1,0 +1,16 @@
+fra2mo_boarding:
+  ros__parameters:
+    marker_id: 12
+    marker_size_m: 0.045
+    # Marker face to platform center along the outward normal.
+    marker_to_center_m: 0.234
+    # Forward offset of the horizontal camera from base_footprint.
+    camera_x_m: 0.114
+    max_speed_mps: 0.035
+    max_yaw_rate_radps: 0.22
+    forward_tolerance_m: 0.009
+    lateral_tolerance_m: 0.020
+    heading_tolerance_rad: 0.105
+    image_timeout_s: 0.6
+    lost_timeout_s: 10.0
+    run_timeout_s: 130.0
