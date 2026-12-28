@@ -3,7 +3,7 @@
 
 from pathlib import Path
 from threading import Event, Lock
-from time import monotonic
+from time import monotonic, sleep
 
 import rclpy
 import yaml
@@ -29,7 +29,10 @@ class TransferServer(Node):
     def __init__(self):
         super().__init__("iiwa_transfer_server")
         config = Path(get_package_share_directory("iiwa_platform_description")) / "config"
-        with (config / "iiwa_transfer_trajectory.yaml").open() as stream:
+        filename = self.declare_parameter(
+            "trajectory_file", str(config / "iiwa_transfer_trajectory.yaml")
+        ).value
+        with Path(filename).open() as stream:
             self.plan = yaml.safe_load(stream)
         self.group = ReentrantCallbackGroup()
         self.lock = Lock()
@@ -118,8 +121,11 @@ class TransferServer(Node):
             for waypoint in self.plan["waypoints"]:
                 point = JointTrajectoryPoint()
                 point.positions = waypoint["positions"]
-                point.velocities = [0.0] * len(JOINTS)
-                point.time_from_start.sec = waypoint["time_from_start_s"]
+                point.velocities = waypoint.get("velocities", [0.0] * len(JOINTS))
+                timestamp_ns = round(waypoint["time_from_start_s"] * 1_000_000_000)
+                point.time_from_start.sec, point.time_from_start.nanosec = divmod(
+                    timestamp_ns, 1_000_000_000
+                )
                 goal.trajectory.points.append(point)
 
             def feedback(_):
@@ -132,9 +138,16 @@ class TransferServer(Node):
             outcome = self.wait_result(arm_goal.get_result_async(), 180)
             if outcome.status != GoalStatus.STATUS_SUCCEEDED or outcome.result.error_code:
                 raise RuntimeError("The iiwa trajectory did not complete successfully")
-            with self.lock:
-                if not self.at(self.plan["waypoints"][-1]["positions"]):
+            target = self.plan["waypoints"][-1]["positions"]
+            deadline = monotonic() + 5.0
+            while True:
+                with self.lock:
+                    settled = self.at(target)
+                if settled:
+                    break
+                if monotonic() >= deadline:
                     raise RuntimeError("The iiwa has not settled at P1")
+                sleep(0.05)
             final_state = "AT_P1"
             message = "Transfer P0 to P1 complete"
         except (RuntimeError, TimeoutError) as error:

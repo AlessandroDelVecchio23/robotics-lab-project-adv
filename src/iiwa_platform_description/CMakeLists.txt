@@ -13,6 +13,7 @@ install(DIRECTORY launch urdf worlds materials config DESTINATION share/${PROJEC
 install(PROGRAMS
   scripts/fra2mo_boarding.py
   scripts/iiwa_transfer_server.py
+  scripts/generate_iiwa_transfer.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

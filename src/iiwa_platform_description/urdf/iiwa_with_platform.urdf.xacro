@@ -31,59 +31,25 @@
 
   <xacro:macro name="transfer_platform" params="prefix length width thickness edge_height">
     <xacro:property name="density" value="2700.0"/>
-    <xacro:property name="edge_thickness" value="0.003"/>
-    <xacro:property name="shelf_x" value="0.080"/>
-    <xacro:property name="shelf_y" value="0.055"/>
     <xacro:property name="plate_x" value="0.060"/>
     <xacro:property name="mount_rise" value="0.050"/>
     <xacro:property name="foot_clearance" value="0.001"/>
     <xacro:property name="bracket_thickness" value="0.008"/>
 
-    <!-- Two shallow ramps model the smoothed entrances with primitive
-         collisions. The top of each ramp meets the deck at z=0. -->
-    <xacro:property name="ramp_run" value="0.006"/>
-    <xacro:property name="ramp_drop" value="0.002"/>
-    <xacro:property name="ramp_thickness" value="0.003"/>
-    <xacro:property name="ramp_angle" value="${atan2(ramp_drop, ramp_run)}"/>
-    <xacro:property name="ramp_length" value="${sqrt(ramp_run**2 + ramp_drop**2)}"/>
-    <xacro:property name="deck_length" value="${length - 2*ramp_run}"/>
-    <xacro:property name="ramp_x" value="${(length - ramp_run - ramp_thickness*sin(ramp_angle))/2}"/>
-    <xacro:property name="ramp_z" value="${-(ramp_drop + ramp_thickness*cos(ramp_angle))/2}"/>
-
-    <xacro:property name="edge_y" value="${width/2 + edge_thickness/2}"/>
-    <xacro:property name="edge_z" value="${edge_height/2}"/>
-    <xacro:property name="shelf_y_center" value="${width/2 + shelf_y/2}"/>
-    <!-- Keep the underside of both bracket pieces above the deck underside. -->
+    <!-- The flange attaches directly to the side of the deck. -->
     <xacro:property name="bracket_bottom" value="${-thickness + foot_clearance}"/>
-    <xacro:property name="shelf_z_center" value="${bracket_bottom + bracket_thickness/2}"/>
-    <xacro:property name="plate_y_center" value="${width/2 + shelf_y + bracket_thickness/2}"/>
+    <xacro:property name="plate_y_center" value="${width/2 + bracket_thickness/2}"/>
     <xacro:property name="mount_z" value="${0.022 + mount_rise}"/>
     <xacro:property name="plate_top" value="${mount_z + 0.030}"/>
     <xacro:property name="plate_z" value="${plate_top - bracket_bottom}"/>
     <xacro:property name="plate_z_center" value="${(plate_top + bracket_bottom)/2}"/>
 
-    <xacro:property name="deck_mass" value="${density*deck_length*width*thickness}"/>
-    <xacro:property name="ramp_mass" value="${density*ramp_length*width*ramp_thickness}"/>
-    <xacro:property name="edge_mass" value="${density*length*edge_thickness*edge_height}"/>
-    <xacro:property name="shelf_mass" value="${density*shelf_x*shelf_y*bracket_thickness}"/>
+    <xacro:property name="deck_mass" value="${density*length*width*thickness}"/>
     <xacro:property name="plate_mass" value="${density*plate_x*bracket_thickness*plate_z}"/>
-    <xacro:property name="mass" value="${deck_mass + 2*ramp_mass + edge_mass + shelf_mass + plate_mass}"/>
-    <xacro:property name="cy" value="${(edge_mass*edge_y + shelf_mass*shelf_y_center + plate_mass*plate_y_center)/mass}"/>
-    <xacro:property name="cz" value="${(-deck_mass*thickness/2 + 2*ramp_mass*ramp_z + edge_mass*edge_z + shelf_mass*shelf_z_center + plate_mass*plate_z_center)/mass}"/>
-
-    <!-- Composite rigid-body inertia about the centre of mass. Mirroring
-         the ramps cancels the xz products of inertia. -->
-    <xacro:property name="rxx" value="${ramp_mass*(width**2 + ramp_thickness**2)/12}"/>
-    <xacro:property name="ryy" value="${ramp_mass*(ramp_length**2 + ramp_thickness**2)/12}"/>
-    <xacro:property name="rzz" value="${ramp_mass*(ramp_length**2 + width**2)/12}"/>
-    <xacro:property name="s2" value="${sin(ramp_angle)**2}"/>
-    <xacro:property name="c2" value="${cos(ramp_angle)**2}"/>
+    <xacro:property name="mass" value="${deck_mass + plate_mass}"/>
+    <xacro:property name="cy" value="${plate_mass*plate_y_center/mass}"/>
+    <xacro:property name="cz" value="${(-deck_mass*thickness/2 + plate_mass*plate_z_center)/mass}"/>
     <xacro:property name="deck_dz" value="${-thickness/2 - cz}"/>
-    <xacro:property name="ramp_dz" value="${ramp_z - cz}"/>
-    <xacro:property name="edge_dy" value="${edge_y - cy}"/>
-    <xacro:property name="edge_dz" value="${edge_z - cz}"/>
-    <xacro:property name="shelf_dy" value="${shelf_y_center - cy}"/>
-    <xacro:property name="shelf_dz" value="${shelf_z_center - cz}"/>
     <xacro:property name="plate_dy" value="${plate_y_center - cy}"/>
     <xacro:property name="plate_dz" value="${plate_z_center - cz}"/>
 
@@ -98,36 +64,17 @@
         <mass value="${mass}"/>
         <inertia
           ixx="${deck_mass*((width**2+thickness**2)/12+cy**2+deck_dz**2)
-                 +2*(rxx*c2+rzz*s2+ramp_mass*(cy**2+ramp_dz**2))
-                 +edge_mass*((edge_thickness**2+edge_height**2)/12+edge_dy**2+edge_dz**2)
-                 +shelf_mass*((shelf_y**2+bracket_thickness**2)/12+shelf_dy**2+shelf_dz**2)
                  +plate_mass*((bracket_thickness**2+plate_z**2)/12+plate_dy**2+plate_dz**2)}"
           ixy="0" ixz="0"
-          iyy="${deck_mass*((deck_length**2+thickness**2)/12+deck_dz**2)
-                 +2*(ryy+ramp_mass*(ramp_x**2+ramp_dz**2))
-                 +edge_mass*((length**2+edge_height**2)/12+edge_dz**2)
-                 +shelf_mass*((shelf_x**2+bracket_thickness**2)/12+shelf_dz**2)
+          iyy="${deck_mass*((length**2+thickness**2)/12+deck_dz**2)
                  +plate_mass*((plate_x**2+plate_z**2)/12+plate_dz**2)}"
-          iyz="${deck_mass*cy*deck_dz+2*ramp_mass*cy*ramp_dz
-                 -edge_mass*edge_dy*edge_dz-shelf_mass*shelf_dy*shelf_dz
-                 -plate_mass*plate_dy*plate_dz}"
-          izz="${deck_mass*((deck_length**2+width**2)/12+cy**2)
-                 +2*(rxx*s2+rzz*c2+ramp_mass*(ramp_x**2+cy**2))
-                 +edge_mass*((length**2+edge_thickness**2)/12+edge_dy**2)
-                 +shelf_mass*((shelf_x**2+shelf_y**2)/12+shelf_dy**2)
+          iyz="${deck_mass*cy*deck_dz-plate_mass*plate_dy*plate_dz}"
+          izz="${deck_mass*((length**2+width**2)/12+cy**2)
                  +plate_mass*((plate_x**2+bracket_thickness**2)/12+plate_dy**2)}"/>
       </inertial>
 
-      <xacro:platform_box name="deck" size="${deck_length} ${width} ${thickness}"
+      <xacro:platform_box name="deck" size="${length} ${width} ${thickness}"
         xyz="0 0 ${-thickness/2}" rpy="0 0 0" color="0.40 0.44 0.50 1"/>
-      <xacro:platform_box name="ramp_a" size="${ramp_length} ${width} ${ramp_thickness}"
-        xyz="${-ramp_x} 0 ${ramp_z}" rpy="0 ${-ramp_angle} 0" color="0.88 0.64 0.15 1"/>
-      <xacro:platform_box name="ramp_b" size="${ramp_length} ${width} ${ramp_thickness}"
-        xyz="${ramp_x} 0 ${ramp_z}" rpy="0 ${ramp_angle} 0" color="0.88 0.64 0.15 1"/>
-      <xacro:platform_box name="raised_edge" size="${length} ${edge_thickness} ${edge_height}"
-        xyz="0 ${edge_y} ${edge_z}" rpy="0 0 0" color="0.88 0.64 0.15 1"/>
-      <xacro:platform_box name="bracket_shelf" size="${shelf_x} ${shelf_y} ${bracket_thickness}"
-        xyz="0 ${shelf_y_center} ${shelf_z_center}" rpy="0 0 0" color="0.27 0.31 0.36 1"/>
       <xacro:platform_box name="bracket_flange" size="${plate_x} ${bracket_thickness} ${plate_z}"
         xyz="0 ${plate_y_center} ${plate_z_center}" rpy="0 0 0" color="0.27 0.31 0.36 1"/>
       <!-- DICT_4X4_50 ID 12, including the one-cell black border. -->

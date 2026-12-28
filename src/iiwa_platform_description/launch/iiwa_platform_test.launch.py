@@ -22,6 +22,13 @@ def generate_launch_description():
             default_value=default_world,
             description="Gazebo world file. Use empty.sdf for the standalone iiwa test.",
         ),
+        DeclareLaunchArgument(
+            "initial_positions_file",
+            default_value=PathJoinSubstitution(
+                [course_description, "config", "initial_positions.yaml"]
+            ),
+            description="Initial iiwa joint positions. Use iiwa_initial_optimized.yaml for the optimized P0.",
+        ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(bringup),
             launch_arguments={
@@ -36,9 +43,7 @@ def generate_launch_description():
                 "base_frame_file": PathJoinSubstitution(
                     [course_description, "config", "base_frame.yaml"]
                 ),
-                "initial_positions_file": PathJoinSubstitution(
-                    [course_description, "config", "initial_positions.yaml"]
-                ),
+                "initial_positions_file": LaunchConfiguration("initial_positions_file"),
             }.items(),
         )
     ])

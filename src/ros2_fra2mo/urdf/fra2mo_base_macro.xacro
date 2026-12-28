@@ -120,11 +120,11 @@
       <limit effort="100" velocity="100" />
       <dynamics damping="0.5" friction="0.01" />
     </joint>
-    <!-- Forward-facing camera at 107.5 mm above base_footprint, with the housing flush under the chassis shelf. -->
+    <!-- Forward-facing camera at 72 mm above base_footprint, with the housing seated on the lower chassis plate. -->
     <joint name="d435_joint" type="fixed">
       <parent link="base_link" />
       <child link="d435_link" />
-      <origin xyz="0.114 0 0.0485" rpy="0 0 0" />
+      <origin xyz="0.114 0 0.013" rpy="0 0 0" />
     </joint>
     <joint name="lidar_joint" type="fixed">
       <parent link="base_link" />
