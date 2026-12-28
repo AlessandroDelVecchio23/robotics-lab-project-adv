@@ -1,7 +1,7 @@
 initial_pose:
   x: -2.680633
   y: 1.721262
-  yaw: -2.561271
+  yaw: 2.151118
 expected_markers:
 - 0
 - 1

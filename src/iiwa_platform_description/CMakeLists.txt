@@ -14,6 +14,7 @@ install(DIRECTORY maps DESTINATION share/${PROJECT_NAME} OPTIONAL)
 install(PROGRAMS
   scripts/fra2mo_boarding.py
   scripts/fra2mo_inspection.py
+  scripts/fra2mo_p1_bridge.py
   scripts/iiwa_transfer_server.py
   scripts/generate_iiwa_transfer.py
   DESTINATION lib/${PROJECT_NAME}
