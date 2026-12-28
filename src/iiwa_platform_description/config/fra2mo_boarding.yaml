@@ -14,3 +14,8 @@ fra2mo_boarding:
     image_timeout_s: 0.6
     lost_timeout_s: 10.0
     run_timeout_s: 130.0
+    # Platform width minus the inward offset of the marker printing.
+    marker_to_exit_edge_m: 0.3592
+    # Forward-most rover geometry relative to base_footprint.
+    rover_front_extent_m: 0.115
+    exit_clearance_m: 0.020

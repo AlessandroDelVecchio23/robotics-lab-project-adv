@@ -87,8 +87,14 @@ class TransferServer(Node):
 
     def refresh_dock(self):
         with self.lock:
-            if not self.busy and self.state in ("UNKNOWN", "AT_P0"):
-                self.publish_state("AT_P0" if self.at(self.plan["p0"]) else "UNKNOWN")
+            if self.busy or self.state == "ERROR":
+                return
+            if self.at(self.plan["p0"]):
+                self.publish_state("AT_P0")
+            elif self.at(self.plan["waypoints"][-1]["positions"]):
+                self.publish_state("AT_P1")
+            else:
+                self.publish_state("UNKNOWN")
 
     def accept(self, request):
         with self.lock:

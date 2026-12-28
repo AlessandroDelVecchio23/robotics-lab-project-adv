@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Align a rover already near P0 and board using the pose of the docking marker."""
+"""Board at P0 or reverse off the platform at P1 using the docking marker."""
 
 from collections import deque
 from math import atan2, cos, sin
@@ -29,6 +29,8 @@ class Boarding(Node):
             ("forward_tolerance_m", 0.009), ("lateral_tolerance_m", 0.020),
             ("heading_tolerance_rad", 0.105), ("image_timeout_s", 0.6),
             ("lost_timeout_s", 10.0), ("run_timeout_s", 130.0),
+            ("marker_to_exit_edge_m", 0.3592), ("rover_front_extent_m", 0.115),
+            ("exit_clearance_m", 0.020),
         )
         self.settings = {key: self.declare_parameter(key, value).value for key, value in defaults}
         half = self.settings["marker_size_m"] / 2
@@ -51,17 +53,22 @@ class Boarding(Node):
                                  qos_profile_sensor_data)
         self.create_timer(0.1, self.check_timeouts)
         self.transfer_on_board = self.declare_parameter("transfer_on_board", False).value
-        if self.transfer_on_board:
+        self.disembark_at_p1 = self.declare_parameter("disembark_at_p1", False).value
+        self.phase = "waiting" if self.disembark_at_p1 and not self.transfer_on_board else "boarding"
+        if self.transfer_on_board or self.disembark_at_p1:
             self.platform_state = "UNKNOWN"
             self.stopped_since = None
             self.last_odom = None
-            self.transfer = ActionClient(self, TransferLevel, "/iiwa/transfer_level")
+            self.rover_yaw = None
+            self.exit_yaw = None
             self.create_subscription(
                 String, "/iiwa/platform_state", self.on_platform_state,
                 QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL),
             )
             self.create_subscription(Odometry, "/fra2mo/odom", self.on_odom,
                                      qos_profile_sensor_data)
+        if self.transfer_on_board:
+            self.transfer = ActionClient(self, TransferLevel, "/iiwa/transfer_level")
 
 
     def on_platform_state(self, message):
@@ -69,6 +76,9 @@ class Boarding(Node):
 
     def on_odom(self, message):
         now = monotonic()
+        orientation = message.pose.pose.orientation
+        self.rover_yaw = atan2(2 * (orientation.w * orientation.z + orientation.x * orientation.y),
+                              1 - 2 * (orientation.y**2 + orientation.z**2))
         twist = message.twist.twist
         if self.last_odom is None or now - self.last_odom > 1.5:
             self.stopped_since = None
@@ -92,6 +102,18 @@ class Boarding(Node):
             lambda: self.platform_state == "AT_P0" and self.transfer.server_is_ready(), 12
         )
 
+    def begin_disembark(self):
+        if not self.hold_until(lambda: self.platform_state == "AT_P1", 15):
+            self.finish(False, "Platform at P1 not confirmed")
+            return
+        self.estimates.clear()
+        self.last_seen = None
+        self.result = None
+        self.started = monotonic()
+        self.in_goal = 0
+        self.exit_yaw = None
+        self.phase = "disembarking"
+
     def request_transfer(self):
         def ready():
             now = monotonic()
@@ -113,7 +135,7 @@ class Boarding(Node):
             return False
         result = future.result()
         if result.status == GoalStatus.STATUS_SUCCEEDED and result.result.platform_state == "AT_P1":
-            self.get_logger().info("P1 reached; rover remains stopped on the platform")
+            self.get_logger().info("Transfer reached P1")
             return True
         self.get_logger().error(result.result.message)
         return False
@@ -132,6 +154,17 @@ class Boarding(Node):
             index = list(ids.ravel()).index(self.settings["marker_id"])
             image_points = corners[index].reshape(4, 2).astype(np.float64)
             camera, distortion = self.calibration
+            if self.phase == "disembarking":
+                # In the aligned reverse corridor, the width gives range even
+                # when the planar pose normal is poorly conditioned.
+                points = cv2.undistortPoints(image_points, camera, distortion).reshape(4, 2)
+                width = (np.linalg.norm(points[1] - points[0])
+                         + np.linalg.norm(points[2] - points[3])) / 2
+                depth = self.settings["marker_size_m"] / width
+                forward = self.settings["camera_x_m"] + depth
+                left = -points[:, 0].mean() * depth
+                if self.exit_yaw is not None:
+                    return np.array([forward, left, 0.0])
             ok, rotation, translation = cv2.solvePnP(
                 self.square, image_points, camera, distortion, flags=cv2.SOLVEPNP_ITERATIVE)
             if not ok or translation[2, 0] <= 0:
@@ -146,13 +179,18 @@ class Boarding(Node):
             if normal[2] > -0.5:
                 continue
             heading = atan2(normal[0], -normal[2])
+            if self.phase == "disembarking":
+                return np.array([forward, left, heading])
             stand_off = self.settings["marker_to_center_m"]
             return np.array([self.settings["camera_x_m"] + tz - stand_off * cos(heading),
                              -tx - stand_off * sin(heading), heading])
         return None
 
     def on_image(self, message):
-        if self.result is not None or self.calibration is None:
+        if self.result is not None or self.calibration is None or self.phase == "waiting":
+            return
+        if self.phase == "disembarking" and self.platform_state != "AT_P1":
+            self.finish(False, "Platform no longer confirmed at P1")
             return
         if message.encoding not in ("rgb8", "bgr8"):
             self.finish(False, f"Unsupported encoding {message.encoding}")
@@ -175,7 +213,11 @@ class Boarding(Node):
         self.estimates.append(estimate)
         if len(self.estimates) < 3:
             return
-        self.control(*np.median(self.estimates, axis=0))
+        pose = np.median(self.estimates, axis=0)
+        if self.phase == "disembarking":
+            self.reverse_to_p1(*pose)
+        else:
+            self.control(*pose)
 
     def control(self, forward, lateral, heading):
         settings = self.settings
@@ -201,8 +243,44 @@ class Boarding(Node):
             command.linear.x = min(settings["max_speed_mps"], max(0.007, 0.4 * forward))
         self.drive.publish(command)
 
+    def reverse_to_p1(self, forward, left, marker_heading):
+        if self.last_odom is None or monotonic() - self.last_odom > 1.5:
+            self.drive.publish(Twist())
+            self.in_goal = 0
+            return
+        if self.exit_yaw is None:
+            self.exit_yaw = self.rover_yaw + marker_heading
+        # The marker establishes the deck axis. Odometry maintains its heading
+        # as the square gets smaller; the stop distance is always measured visually.
+        delta = self.exit_yaw - self.rover_yaw
+        heading = atan2(sin(delta), cos(delta))
+        distance = forward * cos(heading) + left * sin(heading)
+        lateral = -forward * sin(heading) + left * cos(heading)
+        settings = self.settings
+        clearance = distance - settings["marker_to_exit_edge_m"] - settings["rover_front_extent_m"]
+        if clearance >= settings["exit_clearance_m"]:
+            self.drive.publish(Twist())
+            self.in_goal += 1
+            if self.in_goal >= 5:
+                self.finish(True, f"Fra2mo clear of the deck at P1 (visual clearance {clearance:.3f} m)")
+            return
+        self.in_goal = 0
+        if abs(lateral) > 0.060 or abs(heading) > 0.20:
+            self.finish(False, f"Fra2mo outside the reverse exit corridor (y={lateral:.3f} m, yaw={heading:.3f} rad)")
+            return
+
+        command = Twist()
+        remaining = settings["exit_clearance_m"] - clearance
+        command.linear.x = -min(settings["max_speed_mps"], max(0.010, 0.8 * remaining))
+        command.angular.z = float(np.clip(heading - 1.5 * lateral,
+                                         -settings["max_yaw_rate_radps"], settings["max_yaw_rate_radps"]))
+        self.drive.publish(command)
+
     def check_timeouts(self):
-        if self.result is not None:
+        if self.result is not None or self.phase == "waiting":
+            return
+        if self.phase == "disembarking" and self.platform_state != "AT_P1":
+            self.finish(False, "Platform no longer confirmed at P1")
             return
         now = monotonic()
         age = now - (self.last_seen if self.last_seen is not None else self.started)
@@ -211,7 +289,7 @@ class Boarding(Node):
         if age > self.settings["lost_timeout_s"]:
             self.finish(False, "Docking marker lost")
         elif now - self.started > self.settings["run_timeout_s"]:
-            self.finish(False, "Boarding timed out")
+            self.finish(False, f"{self.phase.capitalize()} timed out")
 
     def finish(self, success, message):
         self.drive.publish(Twist())
@@ -226,11 +304,17 @@ def main():
     try:
         if node.transfer_on_board and not node.wait_for_p0():
             node.finish(False, "Platform at P0 not confirmed")
+        if node.disembark_at_p1 and not node.transfer_on_board:
+            node.begin_disembark()
         node.started = monotonic()
         while rclpy.ok() and node.result is None:
             rclpy.spin_once(node, timeout_sec=0.1)
         if node.result and node.transfer_on_board:
             node.result = node.request_transfer()
+            if node.result and node.disembark_at_p1:
+                node.begin_disembark()
+                while rclpy.ok() and node.result is None:
+                    rclpy.spin_once(node, timeout_sec=0.1)
     finally:
         if rclpy.ok():
             node.drive.publish(Twist())
