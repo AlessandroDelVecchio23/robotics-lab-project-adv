@@ -12,6 +12,7 @@ install(DIRECTORY launch urdf worlds materials config DESTINATION share/${PROJEC
 install(DIRECTORY maps DESTINATION share/${PROJECT_NAME} OPTIONAL)
 
 install(PROGRAMS
+  scripts/aux_agv_patrol.py
   scripts/fra2mo_boarding.py
   scripts/fra2mo_inspection.py
   scripts/fra2mo_p1_bridge.py
