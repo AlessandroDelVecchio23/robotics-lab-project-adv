@@ -218,867 +218,1987 @@
       <static>true</static>
       <pose>2.207059 -0.630892 0.350 0 0 0.600</pose>
       <link name="shelf_00">
-        <pose>-3.15 -1.91 0.190 0 0 1.570796327</pose>
+        <pose>-3.150 -1.940 0.190 0 0 1.570796327</pose>
         <collision name="cabinet_collision">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
         </collision>
         <visual name="cabinet_visual">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
           <material><ambient>0.31 0.53 0.64 1</ambient><diffuse>0.31 0.53 0.64 1</diffuse></material>
         </visual>
+
         <visual name="aruco_00_white">
-          <pose>0.091 0 0.02500000 0 0 0</pose>
-          <geometry><box><size>0.002 0.110 0.110</size></box></geometry>
+          <pose>0.0610 0 -0.110000 0 0 0</pose>
+          <geometry><box><size>0.002 0.0700 0.0700</size></box></geometry>
           <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.7 0.7 0.7 1</emissive></material>
         </visual>
-        <visual name="aruco_00_black_0_0">
-          <pose>0.0925 0.00000000 0.06025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_00_b_0_0">
+          <pose>0.0625 -0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_00_black_1_0">
-          <pose>0.0925 -0.03525641 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_00_b_0_1">
+          <pose>0.0625 -0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_00_black_1_2">
-          <pose>0.0925 -0.00705128 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_00_b_0_2">
+          <pose>0.0625 -0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_00_black_1_5">
-          <pose>0.0925 0.03525641 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_00_b_0_3">
+          <pose>0.0625 0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_00_black_2_0">
-          <pose>0.0925 -0.02820513 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_00_b_0_4">
+          <pose>0.0625 0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_00_black_2_3">
-          <pose>0.0925 0.00705128 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_00_b_0_5">
+          <pose>0.0625 0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_00_black_2_5">
-          <pose>0.0925 0.03525641 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_00_b_1_0">
+          <pose>0.0625 -0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_00_black_3_0">
-          <pose>0.0925 -0.02115385 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.04230769 0.01410256</size></box></geometry>
+        <visual name="aruco_00_b_1_2">
+          <pose>0.0625 -0.004500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_00_black_3_5">
-          <pose>0.0925 0.03525641 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_00_b_1_5">
+          <pose>0.0625 0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_00_black_4_0">
-          <pose>0.0925 -0.02115385 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.04230769 0.01410256</size></box></geometry>
+        <visual name="aruco_00_b_2_0">
+          <pose>0.0625 -0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_00_black_4_4">
-          <pose>0.0925 0.02820513 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_00_b_2_1">
+          <pose>0.0625 -0.013500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_00_black_5_0">
-          <pose>0.0925 0.00000000 -0.01025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_00_b_2_3">
+          <pose>0.0625 0.004500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_00_b_2_5">
+          <pose>0.0625 0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_00_b_3_0">
+          <pose>0.0625 -0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_00_b_3_1">
+          <pose>0.0625 -0.013500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_00_b_3_2">
+          <pose>0.0625 -0.004500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_00_b_3_5">
+          <pose>0.0625 0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_00_b_4_0">
+          <pose>0.0625 -0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_00_b_4_1">
+          <pose>0.0625 -0.013500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_00_b_4_2">
+          <pose>0.0625 -0.004500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_00_b_4_4">
+          <pose>0.0625 0.013500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_00_b_4_5">
+          <pose>0.0625 0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_00_b_5_0">
+          <pose>0.0625 -0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_00_b_5_1">
+          <pose>0.0625 -0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_00_b_5_2">
+          <pose>0.0625 -0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_00_b_5_3">
+          <pose>0.0625 0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_00_b_5_4">
+          <pose>0.0625 0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_00_b_5_5">
+          <pose>0.0625 0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
       </link>
       <link name="shelf_01">
-        <pose>-1.85 -1.91 0.190 0 0 1.570796327</pose>
+        <pose>-1.850 -1.940 0.190 0 0 1.570796327</pose>
         <collision name="cabinet_collision">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
         </collision>
         <visual name="cabinet_visual">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
           <material><ambient>0.68 0.43 0.23 1</ambient><diffuse>0.68 0.43 0.23 1</diffuse></material>
         </visual>
+
         <visual name="aruco_01_white">
-          <pose>0.091 0 0.02500000 0 0 0</pose>
-          <geometry><box><size>0.002 0.110 0.110</size></box></geometry>
+          <pose>0.0610 0 -0.110000 0 0 0</pose>
+          <geometry><box><size>0.002 0.0700 0.0700</size></box></geometry>
           <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.7 0.7 0.7 1</emissive></material>
         </visual>
-        <visual name="aruco_01_black_0_0">
-          <pose>0.0925 0.00000000 0.06025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_01_b_0_0">
+          <pose>0.0625 -0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_01_black_1_0">
-          <pose>0.0925 0.00000000 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_01_b_0_1">
+          <pose>0.0625 -0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_01_black_2_0">
-          <pose>0.0925 -0.03525641 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_01_b_0_2">
+          <pose>0.0625 -0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_01_black_2_5">
-          <pose>0.0925 0.03525641 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_01_b_0_3">
+          <pose>0.0625 0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_01_black_3_0">
-          <pose>0.0925 -0.03525641 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_01_b_0_4">
+          <pose>0.0625 0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_01_black_3_2">
-          <pose>0.0925 0.00000000 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_01_b_0_5">
+          <pose>0.0625 0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_01_black_3_5">
-          <pose>0.0925 0.03525641 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_01_b_1_0">
+          <pose>0.0625 -0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_01_black_4_0">
-          <pose>0.0925 -0.03525641 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_01_b_1_1">
+          <pose>0.0625 -0.013500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_01_black_4_2">
-          <pose>0.0925 -0.00705128 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_01_b_1_2">
+          <pose>0.0625 -0.004500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_01_black_4_4">
-          <pose>0.0925 0.02820513 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_01_b_1_3">
+          <pose>0.0625 0.004500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_01_black_5_0">
-          <pose>0.0925 0.00000000 -0.01025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_01_b_1_4">
+          <pose>0.0625 0.013500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_01_b_1_5">
+          <pose>0.0625 0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_01_b_2_0">
+          <pose>0.0625 -0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_01_b_2_5">
+          <pose>0.0625 0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_01_b_3_0">
+          <pose>0.0625 -0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_01_b_3_2">
+          <pose>0.0625 -0.004500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_01_b_3_3">
+          <pose>0.0625 0.004500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_01_b_3_5">
+          <pose>0.0625 0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_01_b_4_0">
+          <pose>0.0625 -0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_01_b_4_2">
+          <pose>0.0625 -0.004500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_01_b_4_4">
+          <pose>0.0625 0.013500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_01_b_4_5">
+          <pose>0.0625 0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_01_b_5_0">
+          <pose>0.0625 -0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_01_b_5_1">
+          <pose>0.0625 -0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_01_b_5_2">
+          <pose>0.0625 -0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_01_b_5_3">
+          <pose>0.0625 0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_01_b_5_4">
+          <pose>0.0625 0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_01_b_5_5">
+          <pose>0.0625 0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
       </link>
       <link name="shelf_02">
-        <pose>-0.65 -1.91 0.190 0 0 1.570796327</pose>
+        <pose>-0.650 -1.940 0.190 0 0 1.570796327</pose>
         <collision name="cabinet_collision">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
         </collision>
         <visual name="cabinet_visual">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
           <material><ambient>0.32 0.55 0.43 1</ambient><diffuse>0.32 0.55 0.43 1</diffuse></material>
         </visual>
+
         <visual name="aruco_02_white">
-          <pose>0.091 0 0.02500000 0 0 0</pose>
-          <geometry><box><size>0.002 0.110 0.110</size></box></geometry>
+          <pose>0.0610 0 -0.110000 0 0 0</pose>
+          <geometry><box><size>0.002 0.0700 0.0700</size></box></geometry>
           <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.7 0.7 0.7 1</emissive></material>
         </visual>
-        <visual name="aruco_02_black_0_0">
-          <pose>0.0925 0.00000000 0.06025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_02_b_0_0">
+          <pose>0.0625 -0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_02_black_1_0">
-          <pose>0.0925 -0.02115385 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.04230769 0.01410256</size></box></geometry>
+        <visual name="aruco_02_b_0_1">
+          <pose>0.0625 -0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_02_black_1_5">
-          <pose>0.0925 0.03525641 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_02_b_0_2">
+          <pose>0.0625 -0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_02_black_2_0">
-          <pose>0.0925 -0.02115385 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.04230769 0.01410256</size></box></geometry>
+        <visual name="aruco_02_b_0_3">
+          <pose>0.0625 0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_02_black_2_5">
-          <pose>0.0925 0.03525641 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_02_b_0_4">
+          <pose>0.0625 0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_02_black_3_0">
-          <pose>0.0925 -0.02115385 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.04230769 0.01410256</size></box></geometry>
+        <visual name="aruco_02_b_0_5">
+          <pose>0.0625 0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_02_black_3_4">
-          <pose>0.0925 0.02820513 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_02_b_1_0">
+          <pose>0.0625 -0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_02_black_4_0">
-          <pose>0.0925 -0.03525641 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_02_b_1_1">
+          <pose>0.0625 -0.013500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_02_black_4_3">
-          <pose>0.0925 0.00705128 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_02_b_1_2">
+          <pose>0.0625 -0.004500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_02_black_4_5">
-          <pose>0.0925 0.03525641 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_02_b_1_5">
+          <pose>0.0625 0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_02_black_5_0">
-          <pose>0.0925 0.00000000 -0.01025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_02_b_2_0">
+          <pose>0.0625 -0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_02_b_2_1">
+          <pose>0.0625 -0.013500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_02_b_2_2">
+          <pose>0.0625 -0.004500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_02_b_2_5">
+          <pose>0.0625 0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_02_b_3_0">
+          <pose>0.0625 -0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_02_b_3_1">
+          <pose>0.0625 -0.013500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_02_b_3_2">
+          <pose>0.0625 -0.004500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_02_b_3_4">
+          <pose>0.0625 0.013500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_02_b_3_5">
+          <pose>0.0625 0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_02_b_4_0">
+          <pose>0.0625 -0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_02_b_4_3">
+          <pose>0.0625 0.004500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_02_b_4_5">
+          <pose>0.0625 0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_02_b_5_0">
+          <pose>0.0625 -0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_02_b_5_1">
+          <pose>0.0625 -0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_02_b_5_2">
+          <pose>0.0625 -0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_02_b_5_3">
+          <pose>0.0625 0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_02_b_5_4">
+          <pose>0.0625 0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_02_b_5_5">
+          <pose>0.0625 0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
       </link>
       <link name="shelf_03">
-        <pose>0.335 -1.36 0.190 0 0 3.141592654</pose>
+        <pose>0.365 -1.360 0.190 0 0 3.141592654</pose>
         <collision name="cabinet_collision">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
         </collision>
         <visual name="cabinet_visual">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
           <material><ambient>0.50 0.41 0.60 1</ambient><diffuse>0.50 0.41 0.60 1</diffuse></material>
         </visual>
+
         <visual name="aruco_03_white">
-          <pose>0.091 0 0.02500000 0 0 0</pose>
-          <geometry><box><size>0.002 0.110 0.110</size></box></geometry>
+          <pose>0.0610 0 -0.110000 0 0 0</pose>
+          <geometry><box><size>0.002 0.0700 0.0700</size></box></geometry>
           <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.7 0.7 0.7 1</emissive></material>
         </visual>
-        <visual name="aruco_03_black_0_0">
-          <pose>0.0925 0.00000000 0.06025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_03_b_0_0">
+          <pose>0.0625 -0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_03_black_1_0">
-          <pose>0.0925 -0.03525641 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_03_b_0_1">
+          <pose>0.0625 -0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_03_black_1_2">
-          <pose>0.0925 0.00000000 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_03_b_0_2">
+          <pose>0.0625 -0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_03_black_1_5">
-          <pose>0.0925 0.03525641 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_03_b_0_3">
+          <pose>0.0625 0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_03_black_2_0">
-          <pose>0.0925 -0.03525641 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_03_b_0_4">
+          <pose>0.0625 0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_03_black_2_2">
-          <pose>0.0925 0.00000000 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_03_b_0_5">
+          <pose>0.0625 0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_03_black_2_5">
-          <pose>0.0925 0.03525641 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_03_b_1_0">
+          <pose>0.0625 -0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_03_black_3_0">
-          <pose>0.0925 -0.02820513 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_03_b_1_2">
+          <pose>0.0625 -0.004500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_03_black_3_3">
-          <pose>0.0925 0.02115385 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.04230769 0.01410256</size></box></geometry>
+        <visual name="aruco_03_b_1_3">
+          <pose>0.0625 0.004500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_03_black_4_0">
-          <pose>0.0925 -0.02820513 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_03_b_1_5">
+          <pose>0.0625 0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_03_black_4_4">
-          <pose>0.0925 0.02820513 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_03_b_2_0">
+          <pose>0.0625 -0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_03_black_5_0">
-          <pose>0.0925 0.00000000 -0.01025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_03_b_2_2">
+          <pose>0.0625 -0.004500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_03_b_2_3">
+          <pose>0.0625 0.004500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_03_b_2_5">
+          <pose>0.0625 0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_03_b_3_0">
+          <pose>0.0625 -0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_03_b_3_1">
+          <pose>0.0625 -0.013500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_03_b_3_3">
+          <pose>0.0625 0.004500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_03_b_3_4">
+          <pose>0.0625 0.013500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_03_b_3_5">
+          <pose>0.0625 0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_03_b_4_0">
+          <pose>0.0625 -0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_03_b_4_1">
+          <pose>0.0625 -0.013500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_03_b_4_4">
+          <pose>0.0625 0.013500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_03_b_4_5">
+          <pose>0.0625 0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_03_b_5_0">
+          <pose>0.0625 -0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_03_b_5_1">
+          <pose>0.0625 -0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_03_b_5_2">
+          <pose>0.0625 -0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_03_b_5_3">
+          <pose>0.0625 0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_03_b_5_4">
+          <pose>0.0625 0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_03_b_5_5">
+          <pose>0.0625 0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
       </link>
       <link name="shelf_04">
-        <pose>0.335 1.3 0.190 0 0 3.141592654</pose>
+        <pose>0.365 1.300 0.190 0 0 3.141592654</pose>
         <collision name="cabinet_collision">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
         </collision>
         <visual name="cabinet_visual">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
           <material><ambient>0.64 0.38 0.41 1</ambient><diffuse>0.64 0.38 0.41 1</diffuse></material>
         </visual>
+
         <visual name="aruco_04_white">
-          <pose>0.091 0 0.02500000 0 0 0</pose>
-          <geometry><box><size>0.002 0.110 0.110</size></box></geometry>
+          <pose>0.0610 0 -0.110000 0 0 0</pose>
+          <geometry><box><size>0.002 0.0700 0.0700</size></box></geometry>
           <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.7 0.7 0.7 1</emissive></material>
         </visual>
-        <visual name="aruco_04_black_0_0">
-          <pose>0.0925 0.00000000 0.06025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_04_b_0_0">
+          <pose>0.0625 -0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_04_black_1_0">
-          <pose>0.0925 -0.02820513 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_04_b_0_1">
+          <pose>0.0625 -0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_04_black_1_3">
-          <pose>0.0925 0.00705128 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_04_b_0_2">
+          <pose>0.0625 -0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_04_black_1_5">
-          <pose>0.0925 0.03525641 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_04_b_0_3">
+          <pose>0.0625 0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_04_black_2_0">
-          <pose>0.0925 -0.02820513 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_04_b_0_4">
+          <pose>0.0625 0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_04_black_2_3">
-          <pose>0.0925 0.02115385 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.04230769 0.01410256</size></box></geometry>
+        <visual name="aruco_04_b_0_5">
+          <pose>0.0625 0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_04_black_3_0">
-          <pose>0.0925 -0.03525641 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_04_b_1_0">
+          <pose>0.0625 -0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_04_black_3_2">
-          <pose>0.0925 0.00000000 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_04_b_1_1">
+          <pose>0.0625 -0.013500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_04_black_3_5">
-          <pose>0.0925 0.03525641 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_04_b_1_3">
+          <pose>0.0625 0.004500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_04_black_4_0">
-          <pose>0.0925 -0.03525641 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_04_b_1_5">
+          <pose>0.0625 0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_04_black_4_4">
-          <pose>0.0925 0.02820513 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_04_b_2_0">
+          <pose>0.0625 -0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_04_black_5_0">
-          <pose>0.0925 0.00000000 -0.01025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_04_b_2_1">
+          <pose>0.0625 -0.013500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_04_b_2_3">
+          <pose>0.0625 0.004500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_04_b_2_4">
+          <pose>0.0625 0.013500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_04_b_2_5">
+          <pose>0.0625 0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_04_b_3_0">
+          <pose>0.0625 -0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_04_b_3_2">
+          <pose>0.0625 -0.004500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_04_b_3_3">
+          <pose>0.0625 0.004500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_04_b_3_5">
+          <pose>0.0625 0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_04_b_4_0">
+          <pose>0.0625 -0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_04_b_4_4">
+          <pose>0.0625 0.013500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_04_b_4_5">
+          <pose>0.0625 0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_04_b_5_0">
+          <pose>0.0625 -0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_04_b_5_1">
+          <pose>0.0625 -0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_04_b_5_2">
+          <pose>0.0625 -0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_04_b_5_3">
+          <pose>0.0625 0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_04_b_5_4">
+          <pose>0.0625 0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_04_b_5_5">
+          <pose>0.0625 0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
       </link>
       <link name="shelf_05">
-        <pose>0.335 2.45 0.190 0 0 3.141592654</pose>
+        <pose>0.365 2.450 0.190 0 0 3.141592654</pose>
         <collision name="cabinet_collision">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
         </collision>
         <visual name="cabinet_visual">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
           <material><ambient>0.65 0.57 0.31 1</ambient><diffuse>0.65 0.57 0.31 1</diffuse></material>
         </visual>
+
         <visual name="aruco_05_white">
-          <pose>0.091 0 0.02500000 0 0 0</pose>
-          <geometry><box><size>0.002 0.110 0.110</size></box></geometry>
+          <pose>0.0610 0 -0.110000 0 0 0</pose>
+          <geometry><box><size>0.002 0.0700 0.0700</size></box></geometry>
           <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.7 0.7 0.7 1</emissive></material>
         </visual>
-        <visual name="aruco_05_black_0_0">
-          <pose>0.0925 0.00000000 0.06025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_05_b_0_0">
+          <pose>0.0625 -0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_05_black_1_0">
-          <pose>0.0925 -0.02820513 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_05_b_0_1">
+          <pose>0.0625 -0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_05_black_1_5">
-          <pose>0.0925 0.03525641 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_05_b_0_2">
+          <pose>0.0625 -0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_05_black_2_0">
-          <pose>0.0925 -0.03525641 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_05_b_0_3">
+          <pose>0.0625 0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_05_black_2_2">
-          <pose>0.0925 0.00000000 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_05_b_0_4">
+          <pose>0.0625 0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_05_black_2_5">
-          <pose>0.0925 0.03525641 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_05_b_0_5">
+          <pose>0.0625 0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_05_black_3_0">
-          <pose>0.0925 -0.03525641 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_05_b_1_0">
+          <pose>0.0625 -0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_05_black_3_3">
-          <pose>0.0925 0.02115385 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.04230769 0.01410256</size></box></geometry>
+        <visual name="aruco_05_b_1_1">
+          <pose>0.0625 -0.013500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_05_black_4_0">
-          <pose>0.0925 -0.03525641 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_05_b_1_5">
+          <pose>0.0625 0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_05_black_4_3">
-          <pose>0.0925 0.00705128 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_05_b_2_0">
+          <pose>0.0625 -0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_05_black_4_5">
-          <pose>0.0925 0.03525641 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_05_b_2_2">
+          <pose>0.0625 -0.004500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_05_black_5_0">
-          <pose>0.0925 0.00000000 -0.01025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_05_b_2_3">
+          <pose>0.0625 0.004500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_05_b_2_5">
+          <pose>0.0625 0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_05_b_3_0">
+          <pose>0.0625 -0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_05_b_3_3">
+          <pose>0.0625 0.004500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_05_b_3_4">
+          <pose>0.0625 0.013500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_05_b_3_5">
+          <pose>0.0625 0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_05_b_4_0">
+          <pose>0.0625 -0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_05_b_4_3">
+          <pose>0.0625 0.004500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_05_b_4_5">
+          <pose>0.0625 0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_05_b_5_0">
+          <pose>0.0625 -0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_05_b_5_1">
+          <pose>0.0625 -0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_05_b_5_2">
+          <pose>0.0625 -0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_05_b_5_3">
+          <pose>0.0625 0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_05_b_5_4">
+          <pose>0.0625 0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_05_b_5_5">
+          <pose>0.0625 0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
       </link>
       <link name="shelf_06">
-        <pose>-0.65 2.91 0.190 0 0 -1.570796327</pose>
+        <pose>-0.650 2.940 0.190 0 0 -1.570796327</pose>
         <collision name="cabinet_collision">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
         </collision>
         <visual name="cabinet_visual">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
           <material><ambient>0.28 0.54 0.56 1</ambient><diffuse>0.28 0.54 0.56 1</diffuse></material>
         </visual>
+
         <visual name="aruco_06_white">
-          <pose>0.091 0 0.02500000 0 0 0</pose>
-          <geometry><box><size>0.002 0.110 0.110</size></box></geometry>
+          <pose>0.0610 0 -0.110000 0 0 0</pose>
+          <geometry><box><size>0.002 0.0700 0.0700</size></box></geometry>
           <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.7 0.7 0.7 1</emissive></material>
         </visual>
-        <visual name="aruco_06_black_0_0">
-          <pose>0.0925 0.00000000 0.06025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_06_b_0_0">
+          <pose>0.0625 -0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_06_black_1_0">
-          <pose>0.0925 -0.03525641 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_06_b_0_1">
+          <pose>0.0625 -0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_06_black_1_2">
-          <pose>0.0925 0.00000000 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_06_b_0_2">
+          <pose>0.0625 -0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_06_black_1_5">
-          <pose>0.0925 0.03525641 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_06_b_0_3">
+          <pose>0.0625 0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_06_black_2_0">
-          <pose>0.0925 -0.03525641 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_06_b_0_4">
+          <pose>0.0625 0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_06_black_2_4">
-          <pose>0.0925 0.02820513 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_06_b_0_5">
+          <pose>0.0625 0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_06_black_3_0">
-          <pose>0.0925 -0.02115385 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.04230769 0.01410256</size></box></geometry>
+        <visual name="aruco_06_b_1_0">
+          <pose>0.0625 -0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_06_black_3_4">
-          <pose>0.0925 0.02820513 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_06_b_1_2">
+          <pose>0.0625 -0.004500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_06_black_4_0">
-          <pose>0.0925 -0.03525641 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_06_b_1_3">
+          <pose>0.0625 0.004500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_06_black_4_4">
-          <pose>0.0925 0.02820513 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_06_b_1_5">
+          <pose>0.0625 0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_06_black_5_0">
-          <pose>0.0925 0.00000000 -0.01025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_06_b_2_0">
+          <pose>0.0625 -0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_06_b_2_4">
+          <pose>0.0625 0.013500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_06_b_2_5">
+          <pose>0.0625 0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_06_b_3_0">
+          <pose>0.0625 -0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_06_b_3_1">
+          <pose>0.0625 -0.013500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_06_b_3_2">
+          <pose>0.0625 -0.004500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_06_b_3_4">
+          <pose>0.0625 0.013500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_06_b_3_5">
+          <pose>0.0625 0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_06_b_4_0">
+          <pose>0.0625 -0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_06_b_4_4">
+          <pose>0.0625 0.013500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_06_b_4_5">
+          <pose>0.0625 0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_06_b_5_0">
+          <pose>0.0625 -0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_06_b_5_1">
+          <pose>0.0625 -0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_06_b_5_2">
+          <pose>0.0625 -0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_06_b_5_3">
+          <pose>0.0625 0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_06_b_5_4">
+          <pose>0.0625 0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_06_b_5_5">
+          <pose>0.0625 0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
       </link>
       <link name="shelf_07">
-        <pose>-1.85 2.91 0.190 0 0 -1.570796327</pose>
+        <pose>-1.850 2.940 0.190 0 0 -1.570796327</pose>
         <collision name="cabinet_collision">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
         </collision>
         <visual name="cabinet_visual">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
           <material><ambient>0.41 0.49 0.65 1</ambient><diffuse>0.41 0.49 0.65 1</diffuse></material>
         </visual>
+
         <visual name="aruco_07_white">
-          <pose>0.091 0 0.02500000 0 0 0</pose>
-          <geometry><box><size>0.002 0.110 0.110</size></box></geometry>
+          <pose>0.0610 0 -0.110000 0 0 0</pose>
+          <geometry><box><size>0.002 0.0700 0.0700</size></box></geometry>
           <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.7 0.7 0.7 1</emissive></material>
         </visual>
-        <visual name="aruco_07_black_0_0">
-          <pose>0.0925 0.00000000 0.06025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_07_b_0_0">
+          <pose>0.0625 -0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_07_black_1_0">
-          <pose>0.0925 -0.03525641 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_07_b_0_1">
+          <pose>0.0625 -0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_07_black_1_3">
-          <pose>0.0925 0.02115385 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.04230769 0.01410256</size></box></geometry>
+        <visual name="aruco_07_b_0_2">
+          <pose>0.0625 -0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_07_black_2_0">
-          <pose>0.0925 -0.02820513 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_07_b_0_3">
+          <pose>0.0625 0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_07_black_2_3">
-          <pose>0.0925 0.02115385 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.04230769 0.01410256</size></box></geometry>
+        <visual name="aruco_07_b_0_4">
+          <pose>0.0625 0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_07_black_3_0">
-          <pose>0.0925 -0.03525641 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_07_b_0_5">
+          <pose>0.0625 0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_07_black_3_5">
-          <pose>0.0925 0.03525641 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_07_b_1_0">
+          <pose>0.0625 -0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_07_black_4_0">
-          <pose>0.0925 -0.02115385 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.04230769 0.01410256</size></box></geometry>
+        <visual name="aruco_07_b_1_3">
+          <pose>0.0625 0.004500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_07_black_4_4">
-          <pose>0.0925 0.02820513 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_07_b_1_4">
+          <pose>0.0625 0.013500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_07_black_5_0">
-          <pose>0.0925 0.00000000 -0.01025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_07_b_1_5">
+          <pose>0.0625 0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_07_b_2_0">
+          <pose>0.0625 -0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_07_b_2_1">
+          <pose>0.0625 -0.013500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_07_b_2_3">
+          <pose>0.0625 0.004500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_07_b_2_4">
+          <pose>0.0625 0.013500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_07_b_2_5">
+          <pose>0.0625 0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_07_b_3_0">
+          <pose>0.0625 -0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_07_b_3_5">
+          <pose>0.0625 0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_07_b_4_0">
+          <pose>0.0625 -0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_07_b_4_1">
+          <pose>0.0625 -0.013500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_07_b_4_2">
+          <pose>0.0625 -0.004500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_07_b_4_4">
+          <pose>0.0625 0.013500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_07_b_4_5">
+          <pose>0.0625 0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_07_b_5_0">
+          <pose>0.0625 -0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_07_b_5_1">
+          <pose>0.0625 -0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_07_b_5_2">
+          <pose>0.0625 -0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_07_b_5_3">
+          <pose>0.0625 0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_07_b_5_4">
+          <pose>0.0625 0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_07_b_5_5">
+          <pose>0.0625 0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
       </link>
       <link name="shelf_08">
-        <pose>-3.15 2.91 0.190 0 0 -1.570796327</pose>
+        <pose>-3.150 2.940 0.190 0 0 -1.570796327</pose>
         <collision name="cabinet_collision">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
         </collision>
         <visual name="cabinet_visual">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
           <material><ambient>0.56 0.43 0.34 1</ambient><diffuse>0.56 0.43 0.34 1</diffuse></material>
         </visual>
+
         <visual name="aruco_08_white">
-          <pose>0.091 0 0.02500000 0 0 0</pose>
-          <geometry><box><size>0.002 0.110 0.110</size></box></geometry>
+          <pose>0.0610 0 -0.110000 0 0 0</pose>
+          <geometry><box><size>0.002 0.0700 0.0700</size></box></geometry>
           <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.7 0.7 0.7 1</emissive></material>
         </visual>
-        <visual name="aruco_08_black_0_0">
-          <pose>0.0925 0.00000000 0.06025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_08_b_0_0">
+          <pose>0.0625 -0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_08_black_1_0">
-          <pose>0.0925 -0.03525641 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_08_b_0_1">
+          <pose>0.0625 -0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_08_black_1_5">
-          <pose>0.0925 0.03525641 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_08_b_0_2">
+          <pose>0.0625 -0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_08_black_2_0">
-          <pose>0.0925 -0.03525641 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_08_b_0_3">
+          <pose>0.0625 0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_08_black_2_4">
-          <pose>0.0925 0.02820513 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_08_b_0_4">
+          <pose>0.0625 0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_08_black_3_0">
-          <pose>0.0925 -0.03525641 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_08_b_0_5">
+          <pose>0.0625 0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_08_black_3_3">
-          <pose>0.0925 0.00705128 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_08_b_1_0">
+          <pose>0.0625 -0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_08_black_3_5">
-          <pose>0.0925 0.03525641 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_08_b_1_5">
+          <pose>0.0625 0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_08_black_4_0">
-          <pose>0.0925 -0.03525641 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_08_b_2_0">
+          <pose>0.0625 -0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_08_black_4_2">
-          <pose>0.0925 -0.00705128 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_08_b_2_4">
+          <pose>0.0625 0.013500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_08_black_4_4">
-          <pose>0.0925 0.02820513 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_08_b_2_5">
+          <pose>0.0625 0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_08_black_5_0">
-          <pose>0.0925 0.00000000 -0.01025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_08_b_3_0">
+          <pose>0.0625 -0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_08_b_3_3">
+          <pose>0.0625 0.004500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_08_b_3_5">
+          <pose>0.0625 0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_08_b_4_0">
+          <pose>0.0625 -0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_08_b_4_2">
+          <pose>0.0625 -0.004500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_08_b_4_4">
+          <pose>0.0625 0.013500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_08_b_4_5">
+          <pose>0.0625 0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_08_b_5_0">
+          <pose>0.0625 -0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_08_b_5_1">
+          <pose>0.0625 -0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_08_b_5_2">
+          <pose>0.0625 -0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_08_b_5_3">
+          <pose>0.0625 0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_08_b_5_4">
+          <pose>0.0625 0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_08_b_5_5">
+          <pose>0.0625 0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
       </link>
       <link name="shelf_09">
-        <pose>-3.985 2.1 0.190 0 0 0.000000000</pose>
+        <pose>-4.015 2.100 0.190 0 0 0.000000000</pose>
         <collision name="cabinet_collision">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
         </collision>
         <visual name="cabinet_visual">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
           <material><ambient>0.49 0.56 0.36 1</ambient><diffuse>0.49 0.56 0.36 1</diffuse></material>
         </visual>
+
         <visual name="aruco_09_white">
-          <pose>0.091 0 0.02500000 0 0 0</pose>
-          <geometry><box><size>0.002 0.110 0.110</size></box></geometry>
+          <pose>0.0610 0 -0.110000 0 0 0</pose>
+          <geometry><box><size>0.002 0.0700 0.0700</size></box></geometry>
           <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.7 0.7 0.7 1</emissive></material>
         </visual>
-        <visual name="aruco_09_black_0_0">
-          <pose>0.0925 0.00000000 0.06025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_09_b_0_0">
+          <pose>0.0625 -0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_09_black_1_0">
-          <pose>0.0925 -0.03525641 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_09_b_0_1">
+          <pose>0.0625 -0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_09_black_1_3">
-          <pose>0.0925 0.02115385 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.04230769 0.01410256</size></box></geometry>
+        <visual name="aruco_09_b_0_2">
+          <pose>0.0625 -0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_09_black_2_0">
-          <pose>0.0925 -0.03525641 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_09_b_0_3">
+          <pose>0.0625 0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_09_black_2_5">
-          <pose>0.0925 0.03525641 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_09_b_0_4">
+          <pose>0.0625 0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_09_black_3_0">
-          <pose>0.0925 -0.02820513 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_09_b_0_5">
+          <pose>0.0625 0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_09_black_3_3">
-          <pose>0.0925 0.00705128 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_09_b_1_0">
+          <pose>0.0625 -0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_09_black_3_5">
-          <pose>0.0925 0.03525641 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_09_b_1_3">
+          <pose>0.0625 0.004500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_09_black_4_0">
-          <pose>0.0925 -0.02820513 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_09_b_1_4">
+          <pose>0.0625 0.013500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_09_black_4_4">
-          <pose>0.0925 0.02820513 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_09_b_1_5">
+          <pose>0.0625 0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_09_black_5_0">
-          <pose>0.0925 0.00000000 -0.01025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_09_b_2_0">
+          <pose>0.0625 -0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_09_b_2_5">
+          <pose>0.0625 0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_09_b_3_0">
+          <pose>0.0625 -0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_09_b_3_1">
+          <pose>0.0625 -0.013500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_09_b_3_3">
+          <pose>0.0625 0.004500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_09_b_3_5">
+          <pose>0.0625 0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_09_b_4_0">
+          <pose>0.0625 -0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_09_b_4_1">
+          <pose>0.0625 -0.013500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_09_b_4_4">
+          <pose>0.0625 0.013500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_09_b_4_5">
+          <pose>0.0625 0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_09_b_5_0">
+          <pose>0.0625 -0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_09_b_5_1">
+          <pose>0.0625 -0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_09_b_5_2">
+          <pose>0.0625 -0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_09_b_5_3">
+          <pose>0.0625 0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_09_b_5_4">
+          <pose>0.0625 0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_09_b_5_5">
+          <pose>0.0625 0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
       </link>
       <link name="shelf_10">
-        <pose>-3.985 0.5 0.190 0 0 0.000000000</pose>
+        <pose>-4.015 0.500 0.190 0 0 0.000000000</pose>
         <collision name="cabinet_collision">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
         </collision>
         <visual name="cabinet_visual">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
           <material><ambient>0.55 0.40 0.51 1</ambient><diffuse>0.55 0.40 0.51 1</diffuse></material>
         </visual>
+
         <visual name="aruco_10_white">
-          <pose>0.091 0 0.02500000 0 0 0</pose>
-          <geometry><box><size>0.002 0.110 0.110</size></box></geometry>
+          <pose>0.0610 0 -0.110000 0 0 0</pose>
+          <geometry><box><size>0.002 0.0700 0.0700</size></box></geometry>
           <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.7 0.7 0.7 1</emissive></material>
         </visual>
-        <visual name="aruco_10_black_0_0">
-          <pose>0.0925 0.00000000 0.06025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_10_b_0_0">
+          <pose>0.0625 -0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_10_black_1_0">
-          <pose>0.0925 -0.03525641 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_10_b_0_1">
+          <pose>0.0625 -0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_10_black_1_5">
-          <pose>0.0925 0.03525641 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_10_b_0_2">
+          <pose>0.0625 -0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_10_black_2_0">
-          <pose>0.0925 -0.03525641 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_10_b_0_3">
+          <pose>0.0625 0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_10_black_2_2">
-          <pose>0.0925 0.00000000 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_10_b_0_4">
+          <pose>0.0625 0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_10_black_2_5">
-          <pose>0.0925 0.03525641 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_10_b_0_5">
+          <pose>0.0625 0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_10_black_3_0">
-          <pose>0.0925 -0.03525641 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_10_b_1_0">
+          <pose>0.0625 -0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_10_black_3_2">
-          <pose>0.0925 0.00000000 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_10_b_1_5">
+          <pose>0.0625 0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_10_black_3_5">
-          <pose>0.0925 0.03525641 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_10_b_2_0">
+          <pose>0.0625 -0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_10_black_4_0">
-          <pose>0.0925 -0.01410256 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.05641026 0.01410256</size></box></geometry>
+        <visual name="aruco_10_b_2_2">
+          <pose>0.0625 -0.004500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_10_black_4_5">
-          <pose>0.0925 0.03525641 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_10_b_2_3">
+          <pose>0.0625 0.004500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_10_black_5_0">
-          <pose>0.0925 0.00000000 -0.01025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_10_b_2_5">
+          <pose>0.0625 0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_10_b_3_0">
+          <pose>0.0625 -0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_10_b_3_2">
+          <pose>0.0625 -0.004500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_10_b_3_3">
+          <pose>0.0625 0.004500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_10_b_3_5">
+          <pose>0.0625 0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_10_b_4_0">
+          <pose>0.0625 -0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_10_b_4_1">
+          <pose>0.0625 -0.013500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_10_b_4_2">
+          <pose>0.0625 -0.004500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_10_b_4_3">
+          <pose>0.0625 0.004500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_10_b_4_5">
+          <pose>0.0625 0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_10_b_5_0">
+          <pose>0.0625 -0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_10_b_5_1">
+          <pose>0.0625 -0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_10_b_5_2">
+          <pose>0.0625 -0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_10_b_5_3">
+          <pose>0.0625 0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_10_b_5_4">
+          <pose>0.0625 0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_10_b_5_5">
+          <pose>0.0625 0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
       </link>
       <link name="shelf_11">
-        <pose>-3.985 -1.1 0.190 0 0 0.000000000</pose>
+        <pose>-4.015 -1.100 0.190 0 0 0.000000000</pose>
         <collision name="cabinet_collision">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
         </collision>
         <visual name="cabinet_visual">
-          <geometry><box><size>0.180 0.450 0.380</size></box></geometry>
+          <geometry><box><size>0.120 0.450 0.380</size></box></geometry>
           <material><ambient>0.43 0.54 0.62 1</ambient><diffuse>0.43 0.54 0.62 1</diffuse></material>
         </visual>
+
         <visual name="aruco_11_white">
-          <pose>0.091 0 0.02500000 0 0 0</pose>
-          <geometry><box><size>0.002 0.110 0.110</size></box></geometry>
+          <pose>0.0610 0 -0.110000 0 0 0</pose>
+          <geometry><box><size>0.002 0.0700 0.0700</size></box></geometry>
           <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.7 0.7 0.7 1</emissive></material>
         </visual>
-        <visual name="aruco_11_black_0_0">
-          <pose>0.0925 0.00000000 0.06025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_11_b_0_0">
+          <pose>0.0625 -0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_11_black_1_0">
-          <pose>0.0925 -0.01410256 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.05641026 0.01410256</size></box></geometry>
+        <visual name="aruco_11_b_0_1">
+          <pose>0.0625 -0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_11_black_1_5">
-          <pose>0.0925 0.03525641 0.04615385 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_11_b_0_2">
+          <pose>0.0625 -0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_11_black_2_0">
-          <pose>0.0925 -0.01410256 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.05641026 0.01410256</size></box></geometry>
+        <visual name="aruco_11_b_0_3">
+          <pose>0.0625 0.004500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_11_black_2_5">
-          <pose>0.0925 0.03525641 0.03205128 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_11_b_0_4">
+          <pose>0.0625 0.013500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_11_black_3_0">
-          <pose>0.0925 -0.03525641 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_11_b_0_5">
+          <pose>0.0625 0.022500 -0.087500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_11_black_3_2">
-          <pose>0.0925 -0.00705128 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_11_b_1_0">
+          <pose>0.0625 -0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_11_black_3_4">
-          <pose>0.0925 0.02820513 0.01794872 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_11_b_1_1">
+          <pose>0.0625 -0.013500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_11_black_4_0">
-          <pose>0.0925 -0.02820513 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.02820513 0.01410256</size></box></geometry>
+        <visual name="aruco_11_b_1_2">
+          <pose>0.0625 -0.004500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_11_black_4_5">
-          <pose>0.0925 0.03525641 0.00384615 0 0 0</pose>
-          <geometry><box><size>0.001 0.01410256 0.01410256</size></box></geometry>
+        <visual name="aruco_11_b_1_3">
+          <pose>0.0625 0.004500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
-        <visual name="aruco_11_black_5_0">
-          <pose>0.0925 0.00000000 -0.01025641 0 0 0</pose>
-          <geometry><box><size>0.001 0.08461538 0.01410256</size></box></geometry>
+        <visual name="aruco_11_b_1_5">
+          <pose>0.0625 0.022500 -0.096500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_11_b_2_0">
+          <pose>0.0625 -0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_11_b_2_1">
+          <pose>0.0625 -0.013500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_11_b_2_2">
+          <pose>0.0625 -0.004500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_11_b_2_3">
+          <pose>0.0625 0.004500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_11_b_2_5">
+          <pose>0.0625 0.022500 -0.105500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_11_b_3_0">
+          <pose>0.0625 -0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_11_b_3_2">
+          <pose>0.0625 -0.004500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_11_b_3_4">
+          <pose>0.0625 0.013500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_11_b_3_5">
+          <pose>0.0625 0.022500 -0.114500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_11_b_4_0">
+          <pose>0.0625 -0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_11_b_4_1">
+          <pose>0.0625 -0.013500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_11_b_4_5">
+          <pose>0.0625 0.022500 -0.123500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_11_b_5_0">
+          <pose>0.0625 -0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_11_b_5_1">
+          <pose>0.0625 -0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_11_b_5_2">
+          <pose>0.0625 -0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_11_b_5_3">
+          <pose>0.0625 0.004500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_11_b_5_4">
+          <pose>0.0625 0.013500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_11_b_5_5">
+          <pose>0.0625 0.022500 -0.132500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+      </link>
+      <link name="p1_wall_aruco_13">
+        <pose>0.423 -0.080 0.080 0 0 3.141592654</pose>
+        <visual name="aruco_13_white">
+          <pose>0.0000 0 0.000000 0 0 0</pose>
+          <geometry><box><size>0.002 0.0700 0.0700</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.7 0.7 0.7 1</emissive></material>
+        </visual>
+        <visual name="aruco_13_b_0_0">
+          <pose>0.0015 -0.022500 0.022500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_0_1">
+          <pose>0.0015 -0.013500 0.022500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_0_2">
+          <pose>0.0015 -0.004500 0.022500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_0_3">
+          <pose>0.0015 0.004500 0.022500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_0_4">
+          <pose>0.0015 0.013500 0.022500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_0_5">
+          <pose>0.0015 0.022500 0.022500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_1_0">
+          <pose>0.0015 -0.022500 0.013500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_1_1">
+          <pose>0.0015 -0.013500 0.013500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_1_2">
+          <pose>0.0015 -0.004500 0.013500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_1_4">
+          <pose>0.0015 0.013500 0.013500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_1_5">
+          <pose>0.0015 0.022500 0.013500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_2_0">
+          <pose>0.0015 -0.022500 0.004500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_2_2">
+          <pose>0.0015 -0.004500 0.004500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_2_4">
+          <pose>0.0015 0.013500 0.004500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_2_5">
+          <pose>0.0015 0.022500 0.004500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_3_0">
+          <pose>0.0015 -0.022500 -0.004500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_3_1">
+          <pose>0.0015 -0.013500 -0.004500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_3_2">
+          <pose>0.0015 -0.004500 -0.004500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_3_3">
+          <pose>0.0015 0.004500 -0.004500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_3_4">
+          <pose>0.0015 0.013500 -0.004500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_3_5">
+          <pose>0.0015 0.022500 -0.004500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_4_0">
+          <pose>0.0015 -0.022500 -0.013500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_4_5">
+          <pose>0.0015 0.022500 -0.013500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_5_0">
+          <pose>0.0015 -0.022500 -0.022500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_5_1">
+          <pose>0.0015 -0.013500 -0.022500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_5_2">
+          <pose>0.0015 -0.004500 -0.022500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_5_3">
+          <pose>0.0015 0.004500 -0.022500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_5_4">
+          <pose>0.0015 0.013500 -0.022500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
+          <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
+        </visual>
+        <visual name="aruco_13_b_5_5">
+          <pose>0.0015 0.022500 -0.022500 0 0 0</pose>
+          <geometry><box><size>0.001 0.009000 0.009000</size></box></geometry>
           <material><ambient>0.004 0.004 0.004 1</ambient><diffuse>0.004 0.004 0.004 1</diffuse><specular>0 0 0 1</specular></material>
         </visual>
       </link>

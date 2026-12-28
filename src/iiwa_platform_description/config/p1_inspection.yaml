@@ -1,13 +1,38 @@
 initial_pose:
-  x: 0.959397
-  y: 0.162703
-  yaw: -2.517634
-first_inspection:
-  marker_id: 4
-  x: -0.186828
-  y: 0.089666
-  yaw: 3.071025
-approach_pose:
-  x: 0.442841
-  y: 0.569918
-  yaw: -2.559518
+  x: -2.680633
+  y: 1.721262
+  yaw: -2.561271
+expected_markers:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+stations:
+- name: corner_ne
+  x: -4.888428
+  y: 0.273767
+  yaw: -0.990474
+- name: corner_nw
+  x: -2.898124
+  y: -2.761951
+  yaw: 0.580322
+- name: corner_sw
+  x: 0.547375
+  y: -0.502983
+  yaw: 2.151118
+- name: corner_se
+  x: -1.442929
+  y: 2.532735
+  yaw: -2.561271
+return_pose:
+  x: -2.680633
+  y: 1.721262
+  yaw: 2.151118
