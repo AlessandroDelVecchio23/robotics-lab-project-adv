@@ -1,0 +1,10 @@
+free_thresh: 0.25
+image: p1.pgm
+mode: trinary
+negate: 0
+occupied_thresh: 0.65
+origin:
+- -4.1925367822585695
+- -2.1095415869153524
+- 0.0
+resolution: 0.02500000037252903

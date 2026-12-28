@@ -9,9 +9,11 @@ rosidl_generate_interfaces(${PROJECT_NAME}
 )
 
 install(DIRECTORY launch urdf worlds materials config DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY maps DESTINATION share/${PROJECT_NAME} OPTIONAL)
 
 install(PROGRAMS
   scripts/fra2mo_boarding.py
+  scripts/fra2mo_inspection.py
   scripts/iiwa_transfer_server.py
   scripts/generate_iiwa_transfer.py
   DESTINATION lib/${PROJECT_NAME}
