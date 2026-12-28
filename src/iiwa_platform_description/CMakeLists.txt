@@ -18,6 +18,7 @@ install(PROGRAMS
   scripts/fra2mo_p1_bridge.py
   scripts/iiwa_transfer_server.py
   scripts/generate_iiwa_transfer.py
+  scripts/mission_coordinator.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

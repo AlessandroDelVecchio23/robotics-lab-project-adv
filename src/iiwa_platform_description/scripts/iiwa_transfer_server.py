@@ -98,14 +98,39 @@ class TransferServer(Node):
 
     def accept(self, request):
         with self.lock:
-            if self.busy or (request.source_level, request.target_level) != ("P0", "P1"):
+            direction = (request.source_level, request.target_level)
+            if self.busy or direction not in (("P0", "P1"), ("P1", "P0")):
                 return GoalResponse.REJECT
-            if (not self.at(self.plan["p0"]) or self.rover is None
+            start_pos = (self.plan["p0"] if direction == ("P0", "P1")
+                         else self.plan["waypoints"][-1]["positions"])
+            if (not self.at(start_pos) or self.rover is None
                     or monotonic() - self.rover[2] > 1.5
                     or max(self.rover[:2]) > 0.012 or not self.drive_arm.server_is_ready()):
                 return GoalResponse.REJECT
             self.busy = True
             return GoalResponse.ACCEPT
+
+    def build_waypoints(self, direction):
+        if direction == ("P0", "P1"):
+            return self.plan["waypoints"], self.plan["waypoints"][-1]["positions"], "AT_P1"
+        wps = self.plan["waypoints"]
+        total_time = wps[-1]["time_from_start_s"]
+        full = []
+        if not wps or wps[0]["time_from_start_s"] > 0.0:
+            full.append({
+                "positions": self.plan["p0"],
+                "velocities": [0.0] * len(JOINTS),
+                "time_from_start_s": 0.0,
+            })
+        full.extend(wps)
+        reversed_wps = []
+        for wp in reversed(full[:-1]):
+            reversed_wps.append({
+                "positions": wp["positions"],
+                "velocities": [-v for v in wp.get("velocities", [0.0] * len(JOINTS))],
+                "time_from_start_s": total_time - wp["time_from_start_s"],
+            })
+        return reversed_wps, self.plan["p0"], "AT_P0"
 
     @staticmethod
     def wait_result(future, timeout):
@@ -117,6 +142,8 @@ class TransferServer(Node):
 
     def execute(self, handle):
         arm_goal = None
+        direction = (handle.request.source_level, handle.request.target_level)
+        waypoints, target, expected_state = self.build_waypoints(direction)
         final_state = "ERROR"
         message = ""
         try:
@@ -124,7 +151,7 @@ class TransferServer(Node):
                 self.publish_state("IN_TRANSIT")
             goal = FollowJointTrajectory.Goal()
             goal.trajectory.joint_names = JOINTS
-            for waypoint in self.plan["waypoints"]:
+            for waypoint in waypoints:
                 point = JointTrajectoryPoint()
                 point.positions = waypoint["positions"]
                 point.velocities = waypoint.get("velocities", [0.0] * len(JOINTS))
@@ -144,7 +171,6 @@ class TransferServer(Node):
             outcome = self.wait_result(arm_goal.get_result_async(), 180)
             if outcome.status != GoalStatus.STATUS_SUCCEEDED or outcome.result.error_code:
                 raise RuntimeError("The iiwa trajectory did not complete successfully")
-            target = self.plan["waypoints"][-1]["positions"]
             deadline = monotonic() + 5.0
             while True:
                 with self.lock:
@@ -152,10 +178,10 @@ class TransferServer(Node):
                 if settled:
                     break
                 if monotonic() >= deadline:
-                    raise RuntimeError("The iiwa has not settled at P1")
+                    raise RuntimeError(f"The iiwa has not settled at {direction[1]}")
                 sleep(0.05)
-            final_state = "AT_P1"
-            message = "Transfer P0 to P1 complete"
+            final_state = expected_state
+            message = f"Transfer {direction[0]} to {direction[1]} complete"
         except (RuntimeError, TimeoutError) as error:
             message = str(error)
             if arm_goal is not None and arm_goal.accepted:
@@ -165,7 +191,7 @@ class TransferServer(Node):
                 self.publish_state(final_state)
                 self.busy = False
 
-        if final_state == "AT_P1":
+        if final_state == expected_state:
             handle.succeed()
         else:
             handle.abort()

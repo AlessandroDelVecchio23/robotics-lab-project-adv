@@ -54,8 +54,14 @@ class Boarding(Node):
         self.create_timer(0.1, self.check_timeouts)
         self.transfer_on_board = self.declare_parameter("transfer_on_board", False).value
         self.disembark_at_p1 = self.declare_parameter("disembark_at_p1", False).value
-        self.phase = "waiting" if self.disembark_at_p1 and not self.transfer_on_board else "boarding"
-        if self.transfer_on_board or self.disembark_at_p1:
+        self.transfer_p1_to_p0 = self.declare_parameter("transfer_p1_to_p0", False).value
+        self.disembark_at_p0 = self.declare_parameter("disembark_at_p0", False).value
+        self.disembark_state = "AT_P0" if self.disembark_at_p0 else "AT_P1"
+        need_dock = (self.transfer_on_board or self.disembark_at_p1
+                     or self.transfer_p1_to_p0 or self.disembark_at_p0)
+        self.phase = ("waiting" if (self.disembark_at_p1 or self.transfer_p1_to_p0 or self.disembark_at_p0)
+                      and not self.transfer_on_board else "boarding")
+        if need_dock:
             self.platform_state = "UNKNOWN"
             self.stopped_since = None
             self.last_odom = None
@@ -67,7 +73,7 @@ class Boarding(Node):
             )
             self.create_subscription(Odometry, "/fra2mo/odom", self.on_odom,
                                      qos_profile_sensor_data)
-        if self.transfer_on_board:
+        if self.transfer_on_board or self.transfer_p1_to_p0:
             self.transfer = ActionClient(self, TransferLevel, "/iiwa/transfer_level")
 
 
@@ -102,9 +108,10 @@ class Boarding(Node):
             lambda: self.platform_state == "AT_P0" and self.transfer.server_is_ready(), 12
         )
 
-    def begin_disembark(self):
-        if not self.hold_until(lambda: self.platform_state == "AT_P1", 15):
-            self.finish(False, "Platform at P1 not confirmed")
+    def begin_disembark(self, expected_state="AT_P1"):
+        self.disembark_state = expected_state
+        if not self.hold_until(lambda: self.platform_state == expected_state, 15):
+            self.finish(False, f"Platform {expected_state} not confirmed")
             return
         self.estimates.clear()
         self.last_seen = None
@@ -114,17 +121,21 @@ class Boarding(Node):
         self.exit_yaw = None
         self.phase = "disembarking"
 
-    def request_transfer(self):
+    def request_transfer(self, source_level="P0", target_level="P1"):
+        start_state = f"AT_{source_level}"
+        end_state = f"AT_{target_level}"
+
         def ready():
             now = monotonic()
-            return (self.platform_state == "AT_P0" and self.stopped_since is not None
-                    and now - self.stopped_since >= 0.5 and now - self.last_odom < 1.5)
+            return (self.platform_state == start_state and self.stopped_since is not None
+                    and now - self.stopped_since >= 0.5 and now - self.last_odom < 1.5
+                    and self.transfer.server_is_ready())
 
-        if not self.hold_until(ready, 12):
-            self.get_logger().error("P0 or stationary rover could not be confirmed")
+        if not self.hold_until(ready, 15):
+            self.get_logger().error(f"{source_level} or stationary rover could not be confirmed")
             return False
-        goal = TransferLevel.Goal(source_level="P0", target_level="P1")
-        self.get_logger().info("Rover stopped on board; requesting P0 to P1")
+        goal = TransferLevel.Goal(source_level=source_level, target_level=target_level)
+        self.get_logger().info(f"Rover stopped on board; requesting {source_level} to {target_level}")
         future = self.transfer.send_goal_async(goal)
         if not self.hold_until(future.done, 8) or not future.result().accepted:
             self.get_logger().error("iiwa did not accept the transfer")
@@ -134,8 +145,8 @@ class Boarding(Node):
             self.get_logger().error("Transfer did not finish in time")
             return False
         result = future.result()
-        if result.status == GoalStatus.STATUS_SUCCEEDED and result.result.platform_state == "AT_P1":
-            self.get_logger().info("Transfer reached P1")
+        if result.status == GoalStatus.STATUS_SUCCEEDED and result.result.platform_state == end_state:
+            self.get_logger().info(f"Transfer reached {target_level}")
             return True
         self.get_logger().error(result.result.message)
         return False
@@ -189,8 +200,8 @@ class Boarding(Node):
     def on_image(self, message):
         if self.result is not None or self.calibration is None or self.phase == "waiting":
             return
-        if self.phase == "disembarking" and self.platform_state != "AT_P1":
-            self.finish(False, "Platform no longer confirmed at P1")
+        if self.phase == "disembarking" and self.platform_state != self.disembark_state:
+            self.finish(False, f"Platform no longer confirmed at {self.disembark_state}")
             return
         if message.encoding not in ("rgb8", "bgr8"):
             self.finish(False, f"Unsupported encoding {message.encoding}")
@@ -231,16 +242,21 @@ class Boarding(Node):
                 self.finish(True, f"Center reached visually (x={forward:.3f}, y={lateral:.3f} m)")
             return
         self.in_goal = 0
-        if forward < -0.018:
+        if forward < -0.035:
             self.finish(False, "Visual target passed")
             return
 
         command = Twist()
-        bearing = atan2(lateral, max(forward, 0.12))
-        command.angular.z = float(np.clip(1.6 * bearing + 0.25 * heading,
-                                         -settings["max_yaw_rate_radps"], settings["max_yaw_rate_radps"]))
-        if abs(bearing) < 0.28 and abs(heading) < 0.30:
-            command.linear.x = min(settings["max_speed_mps"], max(0.007, 0.4 * forward))
+        if forward > settings["forward_tolerance_m"]:
+            bearing = atan2(lateral, max(forward, 0.12))
+            command.angular.z = float(np.clip(1.6 * bearing + 0.25 * heading,
+                                             -settings["max_yaw_rate_radps"], settings["max_yaw_rate_radps"]))
+            if abs(bearing) < 0.28 and abs(heading) < 0.30:
+                command.linear.x = min(settings["max_speed_mps"], max(0.007, 0.4 * forward))
+        else:
+            # Already at the longitudinal center: rotate in place to align heading without overshooting.
+            command.angular.z = float(np.clip(1.2 * heading,
+                                             -settings["max_yaw_rate_radps"], settings["max_yaw_rate_radps"]))
         self.drive.publish(command)
 
     def reverse_to_p1(self, forward, left, marker_heading):
@@ -262,10 +278,12 @@ class Boarding(Node):
             self.drive.publish(Twist())
             self.in_goal += 1
             if self.in_goal >= 5:
-                self.finish(True, f"Fra2mo clear of the deck at P1 (visual clearance {clearance:.3f} m)")
+                self.finish(True, f"Fra2mo clear of the deck at {self.disembark_state} (visual clearance {clearance:.3f} m)")
             return
         self.in_goal = 0
-        if abs(lateral) > 0.060 or abs(heading) > 0.20:
+        max_lat = 0.180 if self.disembark_state == "AT_P0" else 0.060
+        max_hdg = 0.55 if self.disembark_state == "AT_P0" else 0.20
+        if abs(lateral) > max_lat or abs(heading) > max_hdg:
             self.finish(False, f"Fra2mo outside the reverse exit corridor (y={lateral:.3f} m, yaw={heading:.3f} rad)")
             return
 
@@ -279,8 +297,8 @@ class Boarding(Node):
     def check_timeouts(self):
         if self.result is not None or self.phase == "waiting":
             return
-        if self.phase == "disembarking" and self.platform_state != "AT_P1":
-            self.finish(False, "Platform no longer confirmed at P1")
+        if self.phase == "disembarking" and self.platform_state != self.disembark_state:
+            self.finish(False, f"Platform no longer confirmed at {self.disembark_state}")
             return
         now = monotonic()
         age = now - (self.last_seen if self.last_seen is not None else self.started)
@@ -302,19 +320,30 @@ def main():
     rclpy.init()
     node = Boarding()
     try:
-        if node.transfer_on_board and not node.wait_for_p0():
-            node.finish(False, "Platform at P0 not confirmed")
-        if node.disembark_at_p1 and not node.transfer_on_board:
-            node.begin_disembark()
-        node.started = monotonic()
-        while rclpy.ok() and node.result is None:
-            rclpy.spin_once(node, timeout_sec=0.1)
-        if node.result and node.transfer_on_board:
-            node.result = node.request_transfer()
-            if node.result and node.disembark_at_p1:
-                node.begin_disembark()
+        if node.transfer_p1_to_p0:
+            node.result = node.request_transfer("P1", "P0")
+            if node.result and node.disembark_at_p0:
+                node.begin_disembark("AT_P0")
                 while rclpy.ok() and node.result is None:
                     rclpy.spin_once(node, timeout_sec=0.1)
+        elif node.disembark_at_p0 and not node.transfer_on_board:
+            node.begin_disembark("AT_P0")
+            while rclpy.ok() and node.result is None:
+                rclpy.spin_once(node, timeout_sec=0.1)
+        else:
+            if node.transfer_on_board and not node.wait_for_p0():
+                node.finish(False, "Platform at P0 not confirmed")
+            if node.disembark_at_p1 and not node.transfer_on_board:
+                node.begin_disembark("AT_P1")
+            node.started = monotonic()
+            while rclpy.ok() and node.result is None:
+                rclpy.spin_once(node, timeout_sec=0.1)
+            if node.result and node.transfer_on_board:
+                node.result = node.request_transfer("P0", "P1")
+                if node.result and node.disembark_at_p1:
+                    node.begin_disembark("AT_P1")
+                    while rclpy.ok() and node.result is None:
+                        rclpy.spin_once(node, timeout_sec=0.1)
     finally:
         if rclpy.ok():
             node.drive.publish(Twist())
