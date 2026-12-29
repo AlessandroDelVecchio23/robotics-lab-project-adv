@@ -92,6 +92,25 @@ RUN echo "source /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash" >> 
 RUN echo "export GAZEBO_AUDIO=0" >> ${HOME}/.bashrc
 RUN echo "export GZ_SIM_RESOURCE_PATH=~/ros2_ws/src/ros2_iiwa/iiwa_description/gazebo/models" >> ${HOME}/.bashrc
 
+# Isolated Python venv for zero-shot Grounding DINO-Tiny (CPU PyTorch + Hugging Face Transformers)
+# Kept separate from ROS 2 Humble system Python to avoid dependency conflicts.
+USER root
+ENV GDINO_VENV=/opt/gdino_venv
+ENV HF_HOME=/opt/hf_cache
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3-venv \
+    && python3 -m venv ${GDINO_VENV} \
+    && ${GDINO_VENV}/bin/pip install --no-cache-dir --upgrade pip \
+    && ${GDINO_VENV}/bin/pip install --no-cache-dir \
+        torch --index-url https://download.pytorch.org/whl/cpu \
+    && ${GDINO_VENV}/bin/pip install --no-cache-dir \
+        "transformers>=4.40,<5" pillow numpy scipy \
+    && mkdir -p ${HF_HOME} \
+    && ${GDINO_VENV}/bin/python -c "from transformers import AutoProcessor, AutoModelForZeroShotObjectDetection; m='IDEA-Research/grounding-dino-tiny'; AutoProcessor.from_pretrained(m); AutoModelForZeroShotObjectDetection.from_pretrained(m)" \
+    && chown -R user:user ${GDINO_VENV} ${HF_HOME} \
+    && rm -rf /var/lib/apt/lists/*
+USER user
+
 #Clean image
 USER root
 RUN rm -rf /var/lib/apt/lists/*

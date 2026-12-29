@@ -11,6 +11,7 @@ Sequence:
   7. P0 Nav2: P0 disembark pose -> return to green charging station
 """
 
+import json
 import math
 import os
 import signal
@@ -25,6 +26,8 @@ from control_msgs.action import FollowJointTrajectory
 from geometry_msgs.msg import PoseStamped, PoseWithCovarianceStamped
 from nav2_msgs.action import NavigateToPose
 from rclpy.action import ActionClient
+from rclpy.qos import DurabilityPolicy, QoSProfile
+from std_msgs.msg import Bool, String
 from trajectory_msgs.msg import JointTrajectoryPoint
 
 JOINTS = [f"joint_a{i}" for i in range(1, 8)]
@@ -112,6 +115,52 @@ def move_arm_to(label, positions, duration_s=8.0):
         rclpy.try_shutdown()
 
 
+def wait_dual_authorization(timeout_s=45.0):
+    """Activate markerless vision and wait for BoardingAllowed = VisualGreen AND IiwaPermission."""
+    rclpy.init()
+    node = rclpy.create_node("dual_auth_gate")
+    latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+    active_pub = node.create_publisher(Bool, "/gate_vision/active", latched)
+    visual_state = ["UNKNOWN"]
+    perm_allowed = [False]
+    perm_stamp = [0.0]
+
+    def on_vis(msg):
+        visual_state[0] = msg.data
+
+    def on_perm(msg):
+        try:
+            data = json.loads(msg.data)
+            perm_allowed[0] = bool(data.get("allowed", False))
+            perm_stamp[0] = time.monotonic()
+        except Exception:
+            perm_allowed[0] = False
+
+    node.create_subscription(String, "/gate_vision/state", on_vis, latched)
+    node.create_subscription(String, "/iiwa/boarding_permission", on_perm, 10)
+    try:
+        active_pub.publish(Bool(data=True))
+        deadline = time.monotonic() + timeout_s
+        last_log = 0.0
+        while rclpy.ok() and time.monotonic() < deadline:
+            rclpy.spin_once(node, timeout_sec=0.1)
+            perm_fresh = perm_allowed[0] and (time.monotonic() - perm_stamp[0] <= 1.5)
+            vis_green = (visual_state[0] == "GREEN")
+            if time.monotonic() - last_log > 2.0:
+                print(f"[coordinator] DualAuth: Visual={visual_state[0]} IiwaPermission={perm_fresh}", flush=True)
+                last_log = time.monotonic()
+            if vis_green and perm_fresh:
+                print("[coordinator] BoardingAllowed = TRUE (VisualGreen AND IiwaPermission)", flush=True)
+                return True
+        print(f"[coordinator] DualAuth timed out: Visual={visual_state[0]} IiwaPermission={perm_allowed[0]}", flush=True)
+        return False
+    finally:
+        active_pub.publish(Bool(data=False))
+        rclpy.spin_once(node, timeout_sec=0.1)
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
 def navigate_p0(label, gx, gy, gyaw, initial_pose=None, timeout_s=120.0):
     rclpy.init()
     node = rclpy.create_node("p0_mission_nav")
@@ -172,11 +221,12 @@ def navigate_p0(label, gx, gy, gyaw, initial_pose=None, timeout_s=120.0):
 def main():
     t_mission = time.monotonic()
     transfer_proc = None
+    vision_proc = None
     nav_proc = None
 
     try:
-        # Start iiwa transfer server in background for the whole mission.
-        banner(0, "Starting iiwa_transfer_server (optimized trajectory)")
+        # Start iiwa transfer server and idle markerless vision node (loaded once).
+        banner(0, "Starting iiwa_transfer_server and gate_stripe_vision (idle)")
         traj_file = os.path.join(
             get_package_share_directory("iiwa_platform_description"),
             "config", "iiwa_transfer_optimized.yaml",
@@ -191,10 +241,15 @@ def main():
             ],
             stdout=transfer_log, stderr=subprocess.STDOUT, start_new_session=True,
         )
-        time.sleep(3.0)
+        vision_log = open("/tmp/mission_gate_vision.log", "w")
+        vision_proc = subprocess.Popen(
+            ["ros2", "run", "iiwa_platform_description", "gate_stripe_vision.py"],
+            stdout=vision_log, stderr=subprocess.STDOUT, start_new_session=True,
+        )
+        time.sleep(5.0)
 
-        # Stage 1: P0 outbound navigation (arm raised so boarding wait area is clear)
-        banner(1, "P0 Outbound: Green Station -> P0 Boarding Wait Pose (arm raised)")
+        # Stage 1: P0 outbound navigation to external waiting pose outside the fenced gate
+        banner(1, "P0 Outbound: Green Station -> External Waiting Pose (arm raised, keepout active)")
         p0_log1 = open("/tmp/mission_p0_out.log", "w")
         nav_proc = subprocess.Popen(
             ["ros2", "launch", "iiwa_platform_description", "fra2mo_lower_floor.launch.py"],
@@ -203,24 +258,29 @@ def main():
         if not wait_nav2_active():
             raise RuntimeError("P0 Nav2 (outbound) did not become active")
         time.sleep(2.0)
-        if not navigate_p0("P0_boarding_wait", 1.42, -2.21, math.pi, timeout_s=120.0):
+        if not navigate_p0("P0_external_wait", 1.93, -2.21, math.pi, timeout_s=120.0):
             raise RuntimeError("P0 outbound navigation failed")
         stop_process_group(nav_proc, "P0 Nav2 (outbound)")
         nav_proc = None
 
-        # Lower platform to P0 now that Fra2mo is stationary in front of the boarding axis.
-        banner("1b", "Deploying iiwa platform down to P0")
+        # Lower platform to P0 -> transfer server sets stripe GREEN & publishes IiwaPermission=True.
+        banner("1b", "Deploying iiwa platform down to P0 & waiting for Dual Authorization")
         if not move_arm_to("lower_to_P0", p0_arm_pos, duration_s=8.0):
             raise RuntimeError("Failed to lower iiwa platform to P0")
         time.sleep(1.5)
+        if not wait_dual_authorization(timeout_s=45.0):
+            raise RuntimeError("Dual authorization (VisualGreen AND IiwaPermission) not satisfied")
 
-        # Stage 2: Board at P0 -> Transfer P0->P1 -> Disembark at P1
-        banner(2, "Board at P0 -> iiwa Transfer P0->P1 -> Disembark at P1")
+        # Stage 2: Exclusive handoff to ArUco boarding -> Transfer P0->P1 -> Disembark at P1
+        banner(2, "Cross Gate & Board at P0 -> iiwa Transfer P0->P1 -> Disembark at P1")
         if not run_cmd(
             "fra2mo_boarding (P0->P1)",
             [
                 "ros2", "run", "iiwa_platform_description", "fra2mo_boarding.py",
-                "--ros-args", "-p", "transfer_on_board:=true", "-p", "disembark_at_p1:=true",
+                "--ros-args",
+                "-p", "require_permission:=true",
+                "-p", "transfer_on_board:=true",
+                "-p", "disembark_at_p1:=true",
             ],
             timeout_s=360.0,
         ):
@@ -323,6 +383,7 @@ def main():
         return 1
     finally:
         stop_process_group(nav_proc, "Nav2 stack")
+        stop_process_group(vision_proc, "gate_stripe_vision")
         stop_process_group(transfer_proc, "iiwa_transfer_server")
 
 

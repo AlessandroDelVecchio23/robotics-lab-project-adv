@@ -16,6 +16,8 @@ install(PROGRAMS
   scripts/fra2mo_boarding.py
   scripts/fra2mo_inspection.py
   scripts/fra2mo_p1_bridge.py
+  scripts/gate_stripe_vision.py
+  scripts/gdino_worker.py
   scripts/iiwa_transfer_server.py
   scripts/generate_iiwa_transfer.py
   scripts/mission_coordinator.py

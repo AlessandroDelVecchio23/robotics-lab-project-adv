@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Transfer a stationary rover from P0 to P1 using the iiwa trajectory action."""
 
+import json
+import math
+import subprocess
 from pathlib import Path
 from threading import Event, Lock
 from time import monotonic, sleep
@@ -19,7 +22,14 @@ from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from sensor_msgs.msg import JointState
 from std_msgs.msg import String
+from std_srvs.srv import SetBool
 from trajectory_msgs.msg import JointTrajectoryPoint
+
+STRIPE_WORLD_X = -0.137690
+STRIPE_WORLD_Y = -0.781067
+STRIPE_WORLD_YAW = 0.600000
+STRIPE_Z_VISIBLE = 0.002
+STRIPE_Z_HIDDEN = -0.020
 
 
 JOINTS = [f"joint_a{index}" for index in range(1, 8)]
@@ -40,9 +50,17 @@ class TransferServer(Node):
         self.rover = None
         self.busy = False
         self.state = "UNKNOWN"
+        self.boarding_authorized = bool(self.declare_parameter("auto_authorize_at_p0", True).value)
+        self.sync_stripe_to_state = bool(self.declare_parameter("sync_stripe_to_state", True).value)
+        self.stripe_color = None
         self.state_pub = self.create_publisher(
             String, "/iiwa/platform_state",
             QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL),
+        )
+        self.permission_pub = self.create_publisher(String, "/iiwa/boarding_permission", 10)
+        self.auth_srv = self.create_service(
+            SetBool, "/iiwa/set_boarding_authorization", self.on_set_auth,
+            callback_group=self.group,
         )
         self.create_subscription(JointState, "/joint_states", self.on_arm,
                                  qos_profile_sensor_data, callback_group=self.group)
@@ -58,6 +76,43 @@ class TransferServer(Node):
         )
         self.create_timer(0.2, self.refresh_dock, callback_group=self.group)
         self.state_pub.publish(String(data=self.state))
+        if self.sync_stripe_to_state:
+            self.set_gazebo_stripe("RED")
+
+    @staticmethod
+    def _set_model_z(name, z):
+        qz, qw = math.sin(STRIPE_WORLD_YAW / 2.0), math.cos(STRIPE_WORLD_YAW / 2.0)
+        req = (f'name: "{name}" position: {{x: {STRIPE_WORLD_X:.6f} y: {STRIPE_WORLD_Y:.6f} z: {z:.6f}}} '
+               f'orientation: {{x: 0 y: 0 z: {qz:.6f} w: {qw:.6f}}}')
+        subprocess.run(
+            ["ign", "service", "-s", "/world/two_level_test/set_pose",
+             "--reqtype", "ignition.msgs.Pose", "--reptype", "ignition.msgs.Boolean",
+             "--timeout", "1500", "--req", req],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False,
+        )
+
+    def set_gazebo_stripe(self, color):
+        if color == self.stripe_color:
+            return
+        if color == "GREEN":
+            self._set_model_z("gate_stripe_red", STRIPE_Z_HIDDEN)
+            self._set_model_z("gate_stripe_green", STRIPE_Z_VISIBLE)
+        else:
+            self._set_model_z("gate_stripe_green", STRIPE_Z_HIDDEN)
+            self._set_model_z("gate_stripe_red", STRIPE_Z_VISIBLE)
+        self.stripe_color = color
+        self.get_logger().info(f"Gate floor stripe -> {color}")
+
+    def on_set_auth(self, request, response):
+        with self.lock:
+            self.boarding_authorized = bool(request.data)
+            allowed = (not self.busy) and (self.state == "AT_P0") and self.boarding_authorized
+        if self.sync_stripe_to_state:
+            self.set_gazebo_stripe("GREEN" if allowed else "RED")
+        response.success = True
+        response.message = f"boarding_authorized={self.boarding_authorized}, allowed={allowed}"
+        self.get_logger().info(response.message)
+        return response
 
     def on_arm(self, message):
         if not all(name in message.name for name in JOINTS):
@@ -77,8 +132,8 @@ class TransferServer(Node):
             return False
         positions, velocities, stamp = self.arm
         return (monotonic() - stamp < 1.5
-                and max(abs(actual - desired) for actual, desired in zip(positions, target)) < 0.012
-                and max(map(abs, velocities)) < 0.025)
+                and max(abs(actual - desired) for actual, desired in zip(positions, target)) < 0.035
+                and max(map(abs, velocities)) < 0.040)
 
     def publish_state(self, state):
         if self.state != state:
@@ -87,14 +142,22 @@ class TransferServer(Node):
 
     def refresh_dock(self):
         with self.lock:
-            if self.busy or self.state == "ERROR":
-                return
-            if self.at(self.plan["p0"]):
-                self.publish_state("AT_P0")
-            elif self.at(self.plan["waypoints"][-1]["positions"]):
-                self.publish_state("AT_P1")
-            else:
-                self.publish_state("UNKNOWN")
+            if not self.busy and self.state != "ERROR":
+                if self.at(self.plan["p0"]):
+                    self.publish_state("AT_P0")
+                elif self.at(self.plan["waypoints"][-1]["positions"]):
+                    self.publish_state("AT_P1")
+                else:
+                    self.publish_state("UNKNOWN")
+            allowed = (not self.busy) and (self.state == "AT_P0") and self.boarding_authorized
+            cur_state = self.state
+        self.permission_pub.publish(String(data=json.dumps({
+            "allowed": allowed,
+            "platform_state": cur_state,
+            "stamp": monotonic(),
+        })))
+        if self.sync_stripe_to_state:
+            self.set_gazebo_stripe("GREEN" if allowed else "RED")
 
     def accept(self, request):
         with self.lock:

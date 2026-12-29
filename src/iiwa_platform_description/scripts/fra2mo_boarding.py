@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Board at P0 or reverse off the platform at P1 using the docking marker."""
 
+import json
 from collections import deque
 from math import atan2, cos, sin
 from time import monotonic
@@ -56,6 +57,11 @@ class Boarding(Node):
         self.disembark_at_p1 = self.declare_parameter("disembark_at_p1", False).value
         self.transfer_p1_to_p0 = self.declare_parameter("transfer_p1_to_p0", False).value
         self.disembark_at_p0 = self.declare_parameter("disembark_at_p0", False).value
+        self.require_permission = bool(self.declare_parameter("require_permission", False).value)
+        self.permission_allowed = False
+        self.permission_stamp = 0.0
+        if self.require_permission:
+            self.create_subscription(String, "/iiwa/boarding_permission", self.on_permission, 10)
         self.disembark_state = "AT_P0" if self.disembark_at_p0 else "AT_P1"
         need_dock = (self.transfer_on_board or self.disembark_at_p1
                      or self.transfer_p1_to_p0 or self.disembark_at_p0)
@@ -79,6 +85,21 @@ class Boarding(Node):
 
     def on_platform_state(self, message):
         self.platform_state = message.data
+
+    def on_permission(self, message):
+        try:
+            payload = json.loads(message.data)
+            self.permission_allowed = bool(payload.get("allowed", False))
+            self.permission_stamp = monotonic()
+        except Exception:
+            self.permission_allowed = False
+
+    def permission_valid(self):
+        if not self.require_permission:
+            return True
+        if self.permission_stamp == 0.0 and (monotonic() - self.started < 3.0):
+            return True
+        return self.permission_allowed and (monotonic() - self.permission_stamp <= 3.0)
 
     def on_odom(self, message):
         now = monotonic()
@@ -200,6 +221,10 @@ class Boarding(Node):
     def on_image(self, message):
         if self.result is not None or self.calibration is None or self.phase == "waiting":
             return
+        if self.phase == "boarding" and not self.permission_valid():
+            age = monotonic() - self.permission_stamp if self.permission_stamp > 0 else -1.0
+            self.finish(False, f"Boarding permission revoked or lost (allowed={self.permission_allowed}, age={age:.2f}s) — controlled stop")
+            return
         if self.phase == "disembarking" and self.platform_state != self.disembark_state:
             self.finish(False, f"Platform no longer confirmed at {self.disembark_state}")
             return
@@ -247,7 +272,15 @@ class Boarding(Node):
             return
 
         command = Twist()
-        if forward > settings["forward_tolerance_m"]:
+        if forward > 0.25:
+            # Gate-crossing approach: align smoothly on marker lateral offset
+            # until close enough (< 0.48 m from ArUco 12) for rock-solid planar normal estimation.
+            bearing = atan2(lateral, max(forward, 0.25))
+            command.angular.z = float(np.clip(1.4 * bearing,
+                                             -settings["max_yaw_rate_radps"], settings["max_yaw_rate_radps"]))
+            if abs(bearing) < 0.30:
+                command.linear.x = min(settings["max_speed_mps"] * 1.4, max(0.015, 0.35 * forward))
+        elif forward > settings["forward_tolerance_m"]:
             bearing = atan2(lateral, max(forward, 0.12))
             command.angular.z = float(np.clip(1.6 * bearing + 0.25 * heading,
                                              -settings["max_yaw_rate_radps"], settings["max_yaw_rate_radps"]))
@@ -297,6 +330,10 @@ class Boarding(Node):
     def check_timeouts(self):
         if self.result is not None or self.phase == "waiting":
             return
+        if self.phase == "boarding" and not self.permission_valid():
+            age = monotonic() - self.permission_stamp if self.permission_stamp > 0 else -1.0
+            self.finish(False, f"Boarding permission revoked or lost (allowed={self.permission_allowed}, age={age:.2f}s) — controlled stop")
+            return
         if self.phase == "disembarking" and self.platform_state != self.disembark_state:
             self.finish(False, f"Platform no longer confirmed at {self.disembark_state}")
             return
@@ -333,6 +370,8 @@ def main():
         else:
             if node.transfer_on_board and not node.wait_for_p0():
                 node.finish(False, "Platform at P0 not confirmed")
+            if node.result is None and node.require_permission and not node.hold_until(node.permission_valid, 3.0):
+                node.finish(False, "Boarding permission not received")
             if node.disembark_at_p1 and not node.transfer_on_board:
                 node.begin_disembark("AT_P1")
             node.started = monotonic()
