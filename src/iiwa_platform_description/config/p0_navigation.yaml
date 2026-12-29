@@ -198,8 +198,8 @@ local_costmap:
       inflation_layer:
         plugin: nav2_costmap_2d::InflationLayer
         enabled: true
-        inflation_radius: 0.22
-        cost_scaling_factor: 3.0
+        inflation_radius: 0.30
+        cost_scaling_factor: 2.5
       obstacle_layer:
         plugin: nav2_costmap_2d::ObstacleLayer
         enabled: true
@@ -244,8 +244,8 @@ global_costmap:
       inflation_layer:
         plugin: nav2_costmap_2d::InflationLayer
         enabled: true
-        inflation_radius: 0.22
-        cost_scaling_factor: 3.0
+        inflation_radius: 0.30
+        cost_scaling_factor: 2.5
       obstacle_layer:
         plugin: nav2_costmap_2d::ObstacleLayer
         enabled: true
