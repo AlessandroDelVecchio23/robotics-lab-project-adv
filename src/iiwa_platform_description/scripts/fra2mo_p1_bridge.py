@@ -204,8 +204,8 @@ class P1Bridge(Node):
     def run(self):
         self.wait_ready()
         if self.mode == "to_corridor":
-            # After reverse disembark at P1 (facing platform), spin to ArUco 13 and approach east wall
-            self.rotate_until_marker(self.wall_id)
+            # After reverse disembark at P1 (facing platform), spin clockwise 90 deg to ArUco 13 and approach east wall
+            self.rotate_until_marker(self.wall_id, angular_vel=-0.45)
             self.approach_marker(self.wall_id, self.corridor_dist, max_speed=0.07, tol=0.015)
             self.get_logger().info("P1 -> corridor transition complete (facing ArUco 13)")
         else:
