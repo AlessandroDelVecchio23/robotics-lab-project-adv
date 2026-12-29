@@ -209,13 +209,13 @@ class P1Bridge(Node):
             self.approach_marker(self.wall_id, self.corridor_dist, max_speed=0.07, tol=0.015)
             self.get_logger().info("P1 -> corridor transition complete (facing ArUco 13)")
         else:
-            # From return_pose facing ArUco 13, back onto P1 landing, spin to ArUco 12, and board platform
+            # From return_pose facing ArUco 13, back onto P1 landing and spin to face ArUco 12.
+            # Final 3D normal-aligned boarding onto the platform is handled by fra2mo_boarding.py.
             if self.get_marker(self.wall_id, max_age=1.0) is None:
                 self.rotate_until_marker(self.wall_id)
             self.reverse_from_marker(self.wall_id, self.landing_back_dist, speed=0.06)
             self.rotate_until_marker(self.platform_id)
-            self.approach_marker(self.platform_id, self.platform_dist, max_speed=0.035, tol=0.010)
-            self.get_logger().info("Corridor -> P1 platform boarding complete (centered on platform)")
+            self.get_logger().info("Corridor -> P1 landing aligned with ArUco 12 (ready for fra2mo_boarding)")
 
 
 def main():

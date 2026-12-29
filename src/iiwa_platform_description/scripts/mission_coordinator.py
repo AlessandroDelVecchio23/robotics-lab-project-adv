@@ -257,17 +257,23 @@ def main():
         stop_process_group(nav_proc, "P1 Nav2")
         nav_proc = None
 
-        # Stage 5: P1 bridge back onto platform via ArUco 13 -> ArUco 12
-        banner(5, "P1 Bridge: East Corridor -> Re-board Platform (ArUco 13 -> 12)")
+        # Stage 5: P1 bridge back onto P1 landing facing ArUco 12, then board with fra2mo_boarding.py
+        banner(5, "P1 Bridge: East Corridor -> P1 Landing -> Board Platform (fra2mo_boarding)")
         if not run_cmd(
             "fra2mo_p1_bridge (to_platform)",
             [
                 "ros2", "run", "iiwa_platform_description", "fra2mo_p1_bridge.py",
                 "--ros-args", "-p", "mode:=to_platform",
             ],
-            timeout_s=150.0,
+            timeout_s=120.0,
         ):
             raise RuntimeError("P1 bridge to_platform failed")
+        if not run_cmd(
+            "fra2mo_boarding (P1 re-board)",
+            ["ros2", "run", "iiwa_platform_description", "fra2mo_boarding.py"],
+            timeout_s=150.0,
+        ):
+            raise RuntimeError("P1 platform re-boarding failed")
 
         # Stage 6: Descent P1->P0 -> Reverse disembark at P0
         banner(6, "iiwa Transfer P1->P0 -> Reverse Disembark at P0 (ArUco 12)")
