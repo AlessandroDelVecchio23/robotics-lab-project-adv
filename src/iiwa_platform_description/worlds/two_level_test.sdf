@@ -2277,12 +2277,12 @@
       </link>
     </model>
 
-    <!-- Three flat visual-only charging stations aligned along the right (South, y=-1.01) wall of P0 (no collision). -->
+    <!-- Single flat visual-only charging station centered along the right (South, y=-1.01) wall of P0 (no collision). -->
     <model name="p0_charging_stations">
       <static>true</static>
       <pose>2.207059 -0.630892 0 0 0 0.600</pose>
       <link name="charging_station_1_fra2mo">
-        <pose>-0.620 -1.010 0.001 0 0 0</pose>
+        <pose>-1.825 -1.010 0.001 0 0 0</pose>
         <visual name="pad_outer">
           <geometry><box><size>0.440 0.440 0.002</size></box></geometry>
           <material><ambient>0.18 0.58 0.28 1</ambient><diffuse>0.18 0.58 0.28 1</diffuse></material>
@@ -2291,30 +2291,6 @@
           <pose>0 0 0.0005 0 0 0</pose>
           <geometry><box><size>0.340 0.340 0.002</size></box></geometry>
           <material><ambient>0.30 0.72 0.38 1</ambient><diffuse>0.30 0.72 0.38 1</diffuse></material>
-        </visual>
-      </link>
-      <link name="charging_station_2_agv1">
-        <pose>-1.850 -1.010 0.001 0 0 0</pose>
-        <visual name="pad_outer">
-          <geometry><box><size>0.440 0.440 0.002</size></box></geometry>
-          <material><ambient>0.78 0.48 0.10 1</ambient><diffuse>0.78 0.48 0.10 1</diffuse></material>
-        </visual>
-        <visual name="pad_inner">
-          <pose>0 0 0.0005 0 0 0</pose>
-          <geometry><box><size>0.340 0.340 0.002</size></box></geometry>
-          <material><ambient>0.92 0.64 0.18 1</ambient><diffuse>0.92 0.64 0.18 1</diffuse></material>
-        </visual>
-      </link>
-      <link name="charging_station_3_agv2">
-        <pose>-3.000 -1.010 0.001 0 0 0</pose>
-        <visual name="pad_outer">
-          <geometry><box><size>0.440 0.440 0.002</size></box></geometry>
-          <material><ambient>0.14 0.44 0.68 1</ambient><diffuse>0.14 0.44 0.68 1</diffuse></material>
-        </visual>
-        <visual name="pad_inner">
-          <pose>0 0 0.0005 0 0 0</pose>
-          <geometry><box><size>0.340 0.340 0.002</size></box></geometry>
-          <material><ambient>0.24 0.60 0.84 1</ambient><diffuse>0.24 0.60 0.84 1</diffuse></material>
         </visual>
       </link>
     </model>

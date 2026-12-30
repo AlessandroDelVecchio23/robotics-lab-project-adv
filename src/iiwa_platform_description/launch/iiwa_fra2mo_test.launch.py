@@ -57,8 +57,8 @@ def generate_launch_description():
                 "-world", "two_level_test",
                 "-name", "fra2mo",
                 "-topic", "/fra2mo/robot_description",
-                # Charging Station 1 (green, top-right bay beside p1_landing): room (-0.62, -1.01), facing -x toward operational area.
-                "-x", "2.26564", "-y", "-1.81456", "-z", "0.04", "-Y", "-2.541593",
+                # Single centered charging station along South wall: room (-1.825, -1.01), facing -x toward operational area.
+                "-x", "1.27111", "-y", "-2.49495", "-z", "0.04", "-Y", "-2.541593",
             ],
             output="screen",
         ),

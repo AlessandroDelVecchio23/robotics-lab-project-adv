@@ -390,7 +390,7 @@ def main():
             raise RuntimeError("P0 Nav2 (return) did not become active")
         time.sleep(2.0)
         if not navigate_p0(
-            "Green_charging_station", 0.05, 0.00, 0.0,
+            "Green_charging_station", 1.205, 0.00, 0.0,
             initial_pose=(1.45, -2.21, math.pi), timeout_s=120.0,
         ):
             raise RuntimeError("P0 return navigation to green station failed")
