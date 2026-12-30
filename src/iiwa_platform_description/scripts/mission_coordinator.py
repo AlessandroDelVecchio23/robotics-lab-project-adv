@@ -78,13 +78,12 @@ def run_cmd(label, args, timeout_s=240.0):
     return res.returncode == 0
 
 
-def move_arm_to(label, positions, duration_s=8.0):
+def move_arm_to(label, positions, duration_s=8.0, trajectory_action="/iiwa_arm_trajectory_controller/follow_joint_trajectory"):
     rclpy.init()
     node = rclpy.create_node("mission_arm_mover")
     try:
         client = ActionClient(
-            node, FollowJointTrajectory,
-            "/iiwa_arm_trajectory_controller/follow_joint_trajectory",
+            node, FollowJointTrajectory, trajectory_action,
         )
         if not client.wait_for_server(timeout_sec=20.0):
             print(f"[coordinator] Arm trajectory server unavailable for {label}", flush=True)
@@ -219,25 +218,49 @@ def navigate_p0(label, gx, gy, gyaw, initial_pose=None, timeout_s=120.0):
 
 
 def main():
+    use_effort = "--effort" in sys.argv
+    arm_action = (
+        "/iiwa_effort/follow_joint_trajectory"
+        if use_effort
+        else "/iiwa_arm_trajectory_controller/follow_joint_trajectory"
+    )
     t_mission = time.monotonic()
+    effort_proc = None
     transfer_proc = None
     vision_proc = None
     nav_proc = None
 
     try:
-        # Start iiwa transfer server and idle markerless vision node (loaded once).
-        banner(0, "Starting iiwa_transfer_server and gate_stripe_vision (idle)")
+        # Start iiwa effort controller (when --effort), transfer server, and idle markerless vision node.
+        banner(0, f"Starting iiwa_transfer_server ({'effort/adaptive_3p' if use_effort else 'position'}) and gate_stripe_vision")
         traj_file = os.path.join(
             get_package_share_directory("iiwa_platform_description"),
             "config", "iiwa_transfer_optimized.yaml",
         )
         with open(traj_file) as f:
             p0_arm_pos = yaml.safe_load(f)["p0"]
+        if use_effort:
+            effort_log = open("/tmp/mission_effort_controller.log", "w")
+            effort_proc = subprocess.Popen(
+                [
+                    "ros2", "run", "iiwa_platform_description", "iiwa_effort_controller.py",
+                    "--ros-args",
+                    "-p", "control_law:=adaptive_3p",
+                    "-p", "hold_current_on_start:=true",
+                    "-p", "transfer_rho_init:=7.0",
+                    "-p", f"trajectory_file:={traj_file}",
+                    "-p", "log_file:=/tmp/mission_effort_last.csv",
+                ],
+                stdout=effort_log, stderr=subprocess.STDOUT, start_new_session=True,
+            )
+            time.sleep(3.0)
         transfer_log = open("/tmp/mission_transfer_server.log", "w")
         transfer_proc = subprocess.Popen(
             [
                 "ros2", "run", "iiwa_platform_description", "iiwa_transfer_server.py",
-                "--ros-args", "-p", f"trajectory_file:={traj_file}",
+                "--ros-args",
+                "-p", f"trajectory_file:={traj_file}",
+                "-p", f"trajectory_action:={arm_action}",
             ],
             stdout=transfer_log, stderr=subprocess.STDOUT, start_new_session=True,
         )
@@ -265,7 +288,7 @@ def main():
 
         # Lower platform to P0 -> transfer server sets stripe GREEN & publishes IiwaPermission=True.
         banner("1b", "Deploying iiwa platform down to P0 & waiting for Dual Authorization")
-        if not move_arm_to("lower_to_P0", p0_arm_pos, duration_s=8.0):
+        if not move_arm_to("lower_to_P0", p0_arm_pos, duration_s=8.0, trajectory_action=arm_action):
             raise RuntimeError("Failed to lower iiwa platform to P0")
         time.sleep(1.5)
         if not wait_dual_authorization(timeout_s=45.0):
@@ -352,7 +375,7 @@ def main():
 
         # Raise platform back to idle pose so P0 return path is clear for LiDAR/Nav2.
         banner("6b", "Raising iiwa platform to idle pose")
-        if not move_arm_to("raise_to_idle", RAISED_IDLE_POS, duration_s=8.0):
+        if not move_arm_to("raise_to_idle", RAISED_IDLE_POS, duration_s=8.0, trajectory_action=arm_action):
             raise RuntimeError("Failed to raise iiwa platform to idle pose")
         time.sleep(1.0)
 
@@ -385,6 +408,7 @@ def main():
         stop_process_group(nav_proc, "Nav2 stack")
         stop_process_group(vision_proc, "gate_stripe_vision")
         stop_process_group(transfer_proc, "iiwa_transfer_server")
+        stop_process_group(effort_proc, "iiwa_effort_controller")
 
 
 if __name__ == "__main__":

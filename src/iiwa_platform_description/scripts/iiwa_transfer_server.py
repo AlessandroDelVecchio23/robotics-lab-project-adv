@@ -66,8 +66,11 @@ class TransferServer(Node):
                                  qos_profile_sensor_data, callback_group=self.group)
         self.create_subscription(Odometry, "/fra2mo/odom", self.on_rover,
                                  qos_profile_sensor_data, callback_group=self.group)
+        trajectory_action = self.declare_parameter(
+            "trajectory_action", "/iiwa_arm_trajectory_controller/follow_joint_trajectory"
+        ).value
         self.drive_arm = ActionClient(
-            self, FollowJointTrajectory, "/iiwa_arm_trajectory_controller/follow_joint_trajectory",
+            self, FollowJointTrajectory, trajectory_action,
             callback_group=self.group,
         )
         self.server = ActionServer(
@@ -231,7 +234,7 @@ class TransferServer(Node):
             arm_goal = self.wait_result(self.drive_arm.send_goal_async(goal, feedback_callback=feedback), 8)
             if not arm_goal.accepted:
                 raise RuntimeError("The iiwa controller rejected the trajectory")
-            outcome = self.wait_result(arm_goal.get_result_async(), 180)
+            outcome = self.wait_result(arm_goal.get_result_async(), 260)
             if outcome.status != GoalStatus.STATUS_SUCCEEDED or outcome.result.error_code:
                 raise RuntimeError("The iiwa trajectory did not complete successfully")
             deadline = monotonic() + 5.0
