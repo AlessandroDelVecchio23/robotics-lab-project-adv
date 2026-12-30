@@ -25,7 +25,7 @@ class Boarding(Node):
         super().__init__("fra2mo_boarding")
         defaults = (
             ("marker_id", 12), ("marker_size_m", 0.045),
-            ("marker_to_center_m", 0.234), ("camera_x_m", 0.114),
+            ("marker_to_center_m", 0.190), ("camera_x_m", 0.114),
             ("max_speed_mps", 0.035), ("max_yaw_rate_radps", 0.22),
             ("forward_tolerance_m", 0.009), ("lateral_tolerance_m", 0.020),
             ("heading_tolerance_rad", 0.105), ("image_timeout_s", 0.6),

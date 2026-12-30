@@ -2,8 +2,8 @@ fra2mo_boarding:
   ros__parameters:
     marker_id: 12
     marker_size_m: 0.045
-    # Marker face to platform center along the outward normal.
-    marker_to_center_m: 0.234
+    # Closest stable ArUco 12 boarding distance (pnp_tz=0.076 m; dropout below 0.066 m).
+    marker_to_center_m: 0.190
     # Forward offset of the horizontal camera from base_footprint.
     camera_x_m: 0.114
     max_speed_mps: 0.035

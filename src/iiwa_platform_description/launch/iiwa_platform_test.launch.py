@@ -29,13 +29,24 @@ def generate_launch_description():
             ),
             description="Initial iiwa joint positions. Use iiwa_initial_optimized.yaml for the optimized P0.",
         ),
+        DeclareLaunchArgument(
+            "command_interface",
+            default_value="position",
+            description="iiwa ros2_control command interface: position or effort.",
+        ),
+        DeclareLaunchArgument(
+            "robot_controller",
+            default_value="iiwa_arm_trajectory_controller",
+            description="iiwa ros2_control controller: iiwa_arm_trajectory_controller or effort_controller.",
+        ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(bringup),
             launch_arguments={
                 "use_sim": "true",
                 "gz_args": ['-r -v 1 "', LaunchConfiguration("world"), '"'],
                 "start_rviz": "false",
-                "robot_controller": "iiwa_arm_trajectory_controller",
+                "command_interface": LaunchConfiguration("command_interface"),
+                "robot_controller": LaunchConfiguration("robot_controller"),
                 # The course launch accepts an absolute Xacro filename.
                 "description_file": PathJoinSubstitution(
                     [platform_package, "urdf", "iiwa_with_platform.urdf.xacro"]
