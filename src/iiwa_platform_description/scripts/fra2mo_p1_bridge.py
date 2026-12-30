@@ -35,8 +35,9 @@ class P1Bridge(Node):
         # Target camera-to-marker distances (camera is +0.114 m ahead of base_footprint)
         # Wall marker at x=0.4215 -> base at x=0.00 -> camera at x=0.114 -> dist = 0.3075 m
         self.corridor_dist = float(self.declare_parameter("corridor_wall_dist_m", 0.308).value)
-        # Backing off wall onto P1 landing before spinning toward platform
-        self.landing_back_dist = float(self.declare_parameter("landing_wall_dist_m", 0.72).value)
+        # Backing off east wall (x_room=+0.423) onto P1 platform center axis (x_room=-0.640):
+        # camera is +0.114 m ahead of base_footprint -> exact tz = 0.423 - (-0.640 + 0.114) = 0.949 m.
+        self.landing_back_dist = float(self.declare_parameter("landing_wall_dist_m", 0.94).value)
         # Platform boarding target (same as fra2mo_boarding: marker_to_center 0.234 - camera_x 0.114 = 0.120 m)
         self.platform_dist = float(self.declare_parameter("platform_target_dist_m", 0.120).value)
 
@@ -47,7 +48,7 @@ class P1Bridge(Node):
 
         self.calibration = None
         self.rover_yaw = None
-        self.latest_markers = {}  # id -> (stamp_mono, tx_right, tz_forward)
+        self.latest_markers = {}  # id -> (stamp_mono, tx_right, tz_forward, heading_rad)
         self.drive = self.create_publisher(Twist, "/fra2mo/cmd_vel", 10)
         self.create_subscription(CameraInfo, "/fra2mo/camera/camera_info", self.on_info, qos_profile_sensor_data)
         self.create_subscription(Image, "/fra2mo/camera/image_raw", self.on_image, qos_profile_sensor_data)
@@ -80,15 +81,23 @@ class P1Bridge(Node):
             else:
                 continue
             obj_pts = np.array([[-half, half, 0], [half, half, 0], [half, -half, 0], [-half, -half, 0]], dtype=np.float64)
-            ok, _, tvec = cv2.solvePnP(obj_pts, corners[idx][0].astype(np.float64), cam_k, cam_d, flags=cv2.SOLVEPNP_IPPE_SQUARE)
+            ok, rvec, tvec = cv2.solvePnP(obj_pts, corners[idx][0].astype(np.float64), cam_k, cam_d, flags=cv2.SOLVEPNP_IPPE_SQUARE)
             if ok and tvec[2, 0] > 0.03:
-                self.latest_markers[mid] = (now, float(tvec[0, 0]), float(tvec[2, 0]))
+                normal = cv2.Rodrigues(rvec)[0][:, 2]
+                heading = atan2(float(normal[0]), float(-normal[2])) if normal[2] < -0.5 else 0.0
+                self.latest_markers[mid] = (now, float(tvec[0, 0]), float(tvec[2, 0]), heading)
 
     def get_marker(self, marker_id, max_age=0.5):
         item = self.latest_markers.get(marker_id)
         if item is None or monotonic() - item[0] > max_age:
             return None
         return item[1], item[2]  # tx_right, tz_forward
+
+    def get_marker_pose(self, marker_id, max_age=0.5):
+        item = self.latest_markers.get(marker_id)
+        if item is None or monotonic() - item[0] > max_age:
+            return None
+        return item[1], item[2], item[3]  # tx_right, tz_forward, heading_rad
 
     def stop(self):
         for _ in range(5):
@@ -167,13 +176,13 @@ class P1Bridge(Node):
 
     def reverse_from_marker(self, marker_id, target_dist, speed=0.06, timeout=45.0):
         self.get_logger().info(f"Reversing from ArUco {marker_id} to z={target_dist:.3f} m...")
-        hold_yaw = self.rover_yaw
+        hold_yaw = None
         in_goal = 0
         lost_since = None
         deadline = monotonic() + timeout
         while rclpy.ok() and monotonic() < deadline:
             rclpy.spin_once(self, timeout_sec=0.05)
-            obs = self.get_marker(marker_id, max_age=0.5)
+            obs = self.get_marker_pose(marker_id, max_age=0.5)
             if obs is None:
                 self.drive.publish(Twist())
                 if lost_since is None:
@@ -183,7 +192,11 @@ class P1Bridge(Node):
                     raise RuntimeError(f"Lost ArUco {marker_id} while reversing")
                 continue
             lost_since = None
-            tx, tz = obs
+            tx, tz, heading = obs
+            if hold_yaw is None:
+                # Lock wall-perpendicular yaw from ArUco 3D normal so we reverse strictly straight
+                hold_yaw = wrap(self.rover_yaw + heading)
+                self.get_logger().info(f"Locked wall-normal yaw (heading offset={heading:+.3f} rad)")
             if tz >= target_dist:
                 in_goal += 1
                 self.drive.publish(Twist())
@@ -196,7 +209,7 @@ class P1Bridge(Node):
             cmd = Twist()
             cmd.linear.x = -min(speed, max(0.025, 0.4 * (target_dist - tz)))
             yaw_err = wrap(hold_yaw - self.rover_yaw)
-            cmd.angular.z = max(-0.20, min(0.20, 1.5 * yaw_err))
+            cmd.angular.z = max(-0.22, min(0.22, 1.8 * yaw_err))
             self.drive.publish(cmd)
         self.stop()
         raise RuntimeError(f"Timed out reversing from ArUco {marker_id}")
