@@ -55,6 +55,7 @@ class IiwaEffortController(Node):
         self.k_rho_cx = float(self.declare_parameter("k_rho_cx", 0.02).value)
         self.k_rho_cy = float(self.declare_parameter("k_rho_cy", 0.04).value)
         self.rho_init = float(self.declare_parameter("rho_init", 0.0).value)
+        self.transfer_rho_init = float(self.declare_parameter("transfer_rho_init", -1.0).value)
         self.rho_min = float(self.declare_parameter("rho_min", 0.0).value)
         self.rho_max = float(self.declare_parameter("rho_max", 20.0).value)
         self.mc_max = float(self.declare_parameter("mc_max", 3.0).value)
@@ -149,12 +150,15 @@ class IiwaEffortController(Node):
             self.dq = np.zeros(7, dtype=np.float64)
 
     def on_start_transfer(self, _req, resp):
+        if self.transfer_rho_init >= 0.0:
+            self.m_hat = float(np.clip(self.transfer_rho_init, self.rho_min, self.rho_max))
+            self.rho3_hat = np.array([self.m_hat, 0.0, 0.0], dtype=np.float64)
         self.start_sim_t = self.now_s()
         self.mode = "TRACK_P0_P1"
         self.metrics.clear()
         self.done_logged = False
         resp.success = True
-        resp.message = f"Started P0->P1 tracking ({self.control_law})"
+        resp.message = f"Started P0->P1 tracking ({self.control_law}, m_hat_init={self.m_hat:.2f}kg)"
         self.get_logger().info(resp.message)
         return resp
 
