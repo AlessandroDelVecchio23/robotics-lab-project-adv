@@ -380,6 +380,130 @@ class IiwaDynamics:
             return tau, Y_p
         return tau
 
+    def rnea_slotine_li_3p(self, q, dq, dqr, ddqr, gravity_z=-9.81, payload_z=0.05):
+        """Exact modified RNEA returning (tau_nom, Y_p3) for 3-parameter payload adaptation.
+
+        Parameter vector: rho = [m_p, m_p*c_x, m_p*c_y]^T in platform_center frame
+        (fixed nominal height payload_z above the deck).
+        tau(rho) = tau_nom + Y_p3 @ rho, exact for all gravity and linear inertial forces.
+        """
+        q = np.asarray(q, dtype=np.float64)
+        dq = np.asarray(dq, dtype=np.float64)
+        dqr = np.asarray(dqr, dtype=np.float64)
+        ddqr = np.asarray(ddqr, dtype=np.float64)
+
+        n_steps = len(self.steps)
+        R_list = [None] * n_steps
+        w_list = [None] * n_steps
+        wr_list = [None] * n_steps
+        dwr_list = [None] * n_steps
+        ar_list = [None] * n_steps
+        acr_list = [None] * n_steps
+
+        w_prev = np.zeros(3)
+        wr_prev = np.zeros(3)
+        dwr_prev = np.zeros(3)
+        ar_prev = np.array([0.0, 0.0, -gravity_z], dtype=np.float64)
+
+        for i, st in enumerate(self.steps):
+            p = st["p"]
+            if st["is_rev"]:
+                k = st["j_idx"]
+                ax = st["axis"]
+                R = st["R_fix"] @ _rot_axis(ax, q[k])
+                Rt = R.T
+                w_p = Rt @ w_prev
+                wr_p = Rt @ wr_prev
+                dwr_p = Rt @ dwr_prev
+                w = w_p + ax * dq[k]
+                wr = wr_p + ax * dqr[k]
+                dwr = dwr_p + np.cross(w_p, ax * dqr[k]) + ax * ddqr[k]
+                ar_orig = Rt @ (
+                    ar_prev + np.cross(dwr_prev, p) + np.cross(wr_prev, np.cross(w_prev, p))
+                )
+            else:
+                R = st["R_fix"]
+                Rt = R.T
+                w = Rt @ w_prev
+                wr = Rt @ wr_prev
+                dwr = Rt @ dwr_prev
+                ar_orig = Rt @ (
+                    ar_prev + np.cross(dwr_prev, p) + np.cross(wr_prev, np.cross(w_prev, p))
+                )
+
+            c = st["com"]
+            acr = ar_orig + np.cross(dwr, c) + np.cross(wr, np.cross(w, c))
+            R_list[i], w_list[i], wr_list[i], dwr_list[i], ar_list[i], acr_list[i] = (
+                R, w, wr, dwr, ar_orig, acr
+            )
+            w_prev, wr_prev, dwr_prev, ar_prev = w, wr, dwr, ar_orig
+
+        f_next = np.zeros(3)
+        mu_next = np.zeros(3)
+        tau = np.zeros(7, dtype=np.float64)
+
+        fp_next = np.zeros((3, 3), dtype=np.float64)
+        mup_next = np.zeros((3, 3), dtype=np.float64)
+        Y_p3 = np.zeros((7, 3), dtype=np.float64)
+        p0 = np.array([0.0, 0.0, payload_z], dtype=np.float64)
+        ex = np.array([1.0, 0.0, 0.0], dtype=np.float64)
+        ey = np.array([0.0, 1.0, 0.0], dtype=np.float64)
+
+        for i in range(n_steps - 1, -1, -1):
+            st = self.steps[i]
+            w, wr, dwr = w_list[i], wr_list[i], dwr_list[i]
+            c, m, I = st["com"], st["mass"], st["I_com"]
+
+            F = m * acr_list[i]
+            Iw = I @ w
+            Iwr = I @ wr
+            N_com = I @ dwr + 0.5 * (
+                np.cross(w, Iwr) - I @ np.cross(w, wr) - np.cross(Iw, wr)
+            )
+
+            F_reg = np.zeros((3, 3), dtype=np.float64)
+            N_reg = np.zeros((3, 3), dtype=np.float64)
+            if st["name"] == "platform_center":
+                ar = ar_list[i]
+                # Col 0: unit mass m_p at nominal p0 = [0, 0, payload_z]
+                ac0 = ar + np.cross(dwr, p0) + np.cross(wr, np.cross(w, p0))
+                F_reg[:, 0] = ac0
+                N_reg[:, 0] = np.cross(p0, ac0)
+                # Col 1: first static moment m_p * c_x along +x
+                F_reg[:, 1] = np.cross(dwr, ex) + np.cross(wr, np.cross(w, ex))
+                N_reg[:, 1] = np.cross(ex, ar)
+                # Col 2: first static moment m_p * c_y along +y
+                F_reg[:, 2] = np.cross(dwr, ey) + np.cross(wr, np.cross(w, ey))
+                N_reg[:, 2] = np.cross(ey, ar)
+
+            if i < n_steps - 1:
+                R_next = R_list[i + 1]
+                p_next = self.steps[i + 1]["p"]
+                f_from_child = R_next @ f_next
+                mu_from_child = R_next @ mu_next + np.cross(p_next, f_from_child)
+                fp_from_child = R_next @ fp_next
+                mup_from_child = R_next @ mup_next + np.cross(p_next[:, None], fp_from_child, axis=0)
+            else:
+                f_from_child = np.zeros(3)
+                mu_from_child = np.zeros(3)
+                fp_from_child = np.zeros((3, 3))
+                mup_from_child = np.zeros((3, 3))
+
+            f_i = F + f_from_child
+            mu_i = N_com + np.cross(c, m * acr_list[i]) + mu_from_child
+            fp_i = F_reg + fp_from_child
+            mup_i = N_reg + mup_from_child
+
+            if st["is_rev"]:
+                ax = st["axis"]
+                tau[st["j_idx"]] = float(np.dot(mu_i, ax))
+                Y_p3[st["j_idx"], :] = ax @ mup_i
+
+            f_next, mu_next = f_i, mu_i
+            fp_next, mup_next = fp_i, mup_i
+
+        return tau, Y_p3
+
     def inertia_matrix(self, q, payload_mass=0.0):
         """Extract exact 7x7 inertia matrix M(q) via 7 zero-gravity RNEA calls."""
         M = np.zeros((7, 7), dtype=np.float64)
@@ -458,6 +582,17 @@ def _self_test():
         tau_10 = dyn.rnea_slotine_li(q, dq, dqr, ddqr, payload_mass=10.0, payload_com=p_com)
         max_reg_err = max(max_reg_err, float(np.max(np.abs((tau_nom + 10.0 * Y_p) - tau_10))))
 
+    # 3-parameter regressor gravity exactness check for arbitrary (m_p, cx, cy)
+    max_reg3_err = 0.0
+    for _ in range(5):
+        q = rng.uniform(-1.0, 1.0, size=7)
+        cx, cy = float(rng.uniform(-0.15, 0.15)), float(rng.uniform(-0.15, 0.15))
+        mp = 10.0
+        t_nom3, Y_p3 = dyn.rnea_slotine_li_3p(q, np.zeros(7), np.zeros(7), np.zeros(7), payload_z=0.05)
+        t_ref3 = dyn.rnea(q, np.zeros(7), np.zeros(7), payload_mass=mp, payload_com=np.array([cx, cy, 0.05]))
+        rho3 = np.array([mp, mp * cx, mp * cy])
+        max_reg3_err = max(max_reg3_err, float(np.max(np.abs((t_nom3 + Y_p3 @ rho3) - t_ref3))))
+
     # Speed benchmark
     q_test = np.array([0.33, -1.64, 0.67, 0.83, -0.37, 0.75, -1.98])
     dq_test = np.full(7, 0.1)
@@ -474,6 +609,7 @@ def _self_test():
     print(f"  max |rnea_sl - rnea|      = {max_sl_err:.3e} Nm")
     print(f"  max |(dM-2C) + (dM-2C)^T| = {max_skew_err:.3e}")
     print(f"  max |tau_nom+10*Yp - tau| = {max_reg_err:.3e} Nm")
+    print(f"  max |3p gravity reg err|  = {max_reg3_err:.3e} Nm")
     print(f"  avg Slotine-Li call time  = {us:.1f} us ({1e6/us:.0f} Hz max)")
     assert max_g_err < 1e-9, f"Gravity mismatch: {max_g_err}"
     assert max_sym_err < 1e-10, f"Inertia not symmetric: {max_sym_err}"
@@ -481,6 +617,7 @@ def _self_test():
     assert max_sl_err < 1e-11, f"Slotine-Li consistency mismatch: {max_sl_err}"
     assert max_skew_err < 1e-7, f"dM - 2C not skew-symmetric: {max_skew_err}"
     assert max_reg_err < 1e-11, f"Regressor linearity mismatch: {max_reg_err}"
+    assert max_reg3_err < 1e-11, f"3p regressor mismatch: {max_reg3_err}"
 
 
 if __name__ == "__main__":

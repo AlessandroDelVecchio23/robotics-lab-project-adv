@@ -9,10 +9,13 @@ Implements textbook control laws from Siciliano/Sciavicco Ch. 6.4:
   - inverse_dynamics (Sect. 6.4.3, Eq. 6.49):
         tau = tau_d(t) + Kp_id * e + Kd_id * de
         with tau_d(t) = RNEA(q_d, dq_d, ddq_d) precomputed offline along the trajectory.
-  - adaptive (Sect. 6.4.4, Eq. 6.59 & 6.64, Fig. 6.12):
+  - adaptive (Sect. 6.4.4, Eq. 6.59 & 6.64, Fig. 6.12 — 1 parameter: payload mass):
         dq_r = dq_d + Sigma * e,  ddq_r = ddq_d + Sigma * de,  sigma = de + Sigma * e
-        tau = tau_nom(q, dq, dq_r, ddq_r) + Y_p(q, dq, dq_r, ddq_r) * m_hat + Kd_ad * sigma
+        tau = tau_nom(q, dq, dq_r, ddq_r) + Y_p(q, dq, dq_r, ddq_r) * m_hat + Kd(q) * sigma
         m_hat[k+1] = m_hat[k] + Ts * K_rho * (Y_p^T * sigma)
+  - adaptive_3p (Sect. 6.4.4, Eq. 6.59 & 6.64 — 3 parameters: [m_p, m_p*cx, m_p*cy]^T):
+        tau = tau_nom + Y_p3 @ rho_hat + Kd(q) * sigma
+        rho_hat[k+1] = rho_hat[k] + Ts * K_rho3 @ (Y_p3^T @ sigma)
 """
 
 import csv
@@ -49,16 +52,19 @@ class IiwaEffortController(Node):
         self.zeta = float(self.declare_parameter("zeta", 1.0).value)
         self.sigma_gain = float(self.declare_parameter("sigma_gain", 10.0).value)
         self.k_rho = float(self.declare_parameter("k_rho", 0.5).value)
+        self.k_rho_cx = float(self.declare_parameter("k_rho_cx", 0.02).value)
+        self.k_rho_cy = float(self.declare_parameter("k_rho_cy", 0.04).value)
         self.rho_init = float(self.declare_parameter("rho_init", 0.0).value)
         self.rho_min = float(self.declare_parameter("rho_min", 0.0).value)
         self.rho_max = float(self.declare_parameter("rho_max", 20.0).value)
+        self.mc_max = float(self.declare_parameter("mc_max", 3.0).value)
         self.payload_com = np.array(
             self.declare_parameter("payload_com", [0.0, 0.0, 0.05]).value, dtype=np.float64
         )
         self.auto_start_s = float(self.declare_parameter("auto_start_after_s", -1.0).value)
         self.log_file = self.declare_parameter("log_file", "").value
 
-        if self.control_law not in ("feedback_linearization", "inverse_dynamics", "adaptive"):
+        if self.control_law not in ("feedback_linearization", "inverse_dynamics", "adaptive", "adaptive_3p"):
             raise ValueError(f"Unsupported control_law: {self.control_law}")
 
         # Feedback linearization gains: Kp = diag(wn^2), Kd = diag(2*zeta*wn) (Eq. 6.46 / p. 327)
@@ -75,6 +81,9 @@ class IiwaEffortController(Node):
         # while preserving V_dot = -sigma^T * Kd * sigma <= 0 (Eq. 6.63).
         self.sigma_vec = np.full(7, self.sigma_gain, dtype=np.float64)
         self.m_hat = self.rho_init
+        # 3-parameter state: [m_p, m_p*cx, m_p*cy]
+        self.rho3_hat = np.array([self.rho_init, 0.0, 0.0], dtype=np.float64)
+        self.k_rho3 = np.array([self.k_rho, self.k_rho_cx, self.k_rho_cy], dtype=np.float64)
         self.prev_ctrl_t = None
 
         self.dyn = IiwaDynamics()
@@ -90,6 +99,7 @@ class IiwaEffortController(Node):
 
         self.cmd_pub = self.create_publisher(Float64MultiArray, "/effort_controller/commands", 10)
         self.m_hat_pub = self.create_publisher(Float64, "/iiwa_effort/estimated_payload_mass", 10)
+        self.rho3_pub = self.create_publisher(Float64MultiArray, "/iiwa_effort/estimated_payload_params", 10)
         self.create_subscription(JointState, "/joint_states", self.on_joint_state, qos_profile_sensor_data)
         self.create_service(Trigger, "/iiwa_effort/start_transfer", self.on_start_transfer)
         self.create_timer(1.0 / self.control_rate_hz, self.control_step)
@@ -227,6 +237,36 @@ class IiwaEffortController(Node):
             dm_hat = self.k_rho * float(np.dot(Y_p, sigma))
             self.m_hat = float(np.clip(self.m_hat + dt * dm_hat, self.rho_min, self.rho_max))
             self.m_hat_pub.publish(Float64(data=self.m_hat))
+        elif self.control_law == "adaptive_3p":
+            # Exact Sect. 6.4.4 (Eq. 6.59 & 6.64) with 3 parameters: rho = [m_p, m_p*cx, m_p*cy]^T
+            dqr = dqd + self.sigma_vec * e
+            ddqr = ddqd + self.sigma_vec * de
+            sigma = de + self.sigma_vec * e
+            tau_nom, Y_p3 = self.dyn.rnea_slotine_li_3p(
+                self.q, self.dq, dqr, ddqr, payload_z=float(self.payload_com[2])
+            )
+            m_est = float(self.rho3_hat[0])
+            if m_est > 0.5:
+                cx_est = float(np.clip(self.rho3_hat[1] / m_est, -0.18, 0.18))
+                cy_est = float(np.clip(self.rho3_hat[2] / m_est, -0.18, 0.18))
+            else:
+                cx_est, cy_est = 0.0, 0.0
+            kd_sigma = self.dyn.rnea(
+                self.q, np.zeros(7), self.sigma_vec * sigma,
+                gravity_z=0.0,
+                payload_mass=m_est,
+                payload_com=np.array([cx_est, cy_est, float(self.payload_com[2])]),
+            )
+            tau = tau_nom + Y_p3 @ self.rho3_hat + kd_sigma
+            drho3 = self.k_rho3 * (Y_p3.T @ sigma)
+            self.rho3_hat[0] = float(np.clip(self.rho3_hat[0] + dt * drho3[0], self.rho_min, self.rho_max))
+            self.rho3_hat[1] = float(np.clip(self.rho3_hat[1] + dt * drho3[1], -self.mc_max, self.mc_max))
+            self.rho3_hat[2] = float(np.clip(self.rho3_hat[2] + dt * drho3[2], -self.mc_max, self.mc_max))
+            self.m_hat = float(self.rho3_hat[0])
+            self.m_hat_pub.publish(Float64(data=self.m_hat))
+            self.rho3_pub.publish(Float64MultiArray(data=[
+                float(self.rho3_hat[0]), float(self.rho3_hat[1]), float(self.rho3_hat[2]), cx_est, cy_est
+            ]))
         else:
             # Eq. (6.49): tau = tau_d(t) + Kp_id*e + Kd_id*de
             if self.mode == "TRACK_P0_P1":
@@ -252,7 +292,9 @@ class IiwaEffortController(Node):
                 tilt_deg,
                 abs(tilt_deg - tilt_des_deg),
                 float(np.max(np.abs(tau) / TORQUE_LIMITS)),
-                self.m_hat if self.control_law == "adaptive" else self.model_payload_mass,
+                self.m_hat if self.control_law in ("adaptive", "adaptive_3p") else self.model_payload_mass,
+                float(self.rho3_hat[1]) if self.control_law == "adaptive_3p" else 0.0,
+                float(self.rho3_hat[2]) if self.control_law == "adaptive_3p" else 0.0,
                 *e.tolist(),
                 *tau.tolist(),
             ))
@@ -272,15 +314,20 @@ class IiwaEffortController(Node):
         rms_tilt = float(np.sqrt(np.mean(trk[:, 3] ** 2)))
         max_tau_pct = float(np.max(trk[:, 5])) * 100.0
         m_final = float(trk[-1, 6])
+        extra = ""
+        if self.control_law == "adaptive_3p" and m_final > 0.5:
+            cx_f = float(trk[-1, 7]) / m_final * 100.0
+            cy_f = float(trk[-1, 8]) / m_final * 100.0
+            extra = f", cx={cx_f:+.2f}cm, cy={cy_f:+.2f}cm"
         self.get_logger().info(
-            f"TRACKING SUMMARY [{self.control_law}, m_model={self.model_payload_mass:.1f}kg, m_hat_end={m_final:.2f}kg]: "
+            f"TRACKING SUMMARY [{self.control_law}, m_model={self.model_payload_mass:.1f}kg, m_hat_end={m_final:.2f}kg{extra}]: "
             f"RMS||e||={rms_e:.4f} rad, max|e_i|={max_e:.4f} rad ({math.degrees(max_e):.2f} deg), "
             f"RMS tilt={rms_tilt:.2f} deg, max tilt={max_tilt:.2f} deg, max tau={max_tau_pct:.1f}% limit"
         )
         if self.log_file:
             with open(self.log_file, "w", newline="") as f:
                 w = csv.writer(f)
-                w.writerow(["t", "norm_e", "max_e", "tilt_deg", "tilt_err_deg", "max_tau_ratio", "m_hat"]
+                w.writerow(["t", "norm_e", "max_e", "tilt_deg", "tilt_err_deg", "max_tau_ratio", "m_hat", "mcx_hat", "mcy_hat"]
                            + [f"e_{i}" for i in range(1, 8)] + [f"tau_{i}" for i in range(1, 8)])
                 w.writerows(self.metrics)
             self.get_logger().info(f"Saved telemetry log to {self.log_file}")
