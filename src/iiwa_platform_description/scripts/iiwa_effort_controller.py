@@ -69,6 +69,7 @@ class IiwaEffortController(Node):
         )
         self.auto_start_s = float(self.declare_parameter("auto_start_after_s", -1.0).value)
         self.hold_current_on_start = bool(self.declare_parameter("hold_current_on_start", False).value)
+        self.initial_hold_positions = list(self.declare_parameter("initial_hold_positions", [0.0]).value)
         self.log_file = self.declare_parameter("log_file", "").value
 
         if self.control_law not in ("feedback_linearization", "inverse_dynamics", "adaptive", "adaptive_3p"):
@@ -102,9 +103,13 @@ class IiwaEffortController(Node):
         self.dq = None
         self.joint_stamp_s = None
         self.mode = "HOLD"      # HOLD | TRACK_P0_P1 | TRACK_ACTION
-        self.q_hold = None if self.hold_current_on_start else self.q_p0.copy()
+        if len(self.initial_hold_positions) == 7:
+            self.q_hold = np.array(self.initial_hold_positions, dtype=np.float64)
+        else:
+            self.q_hold = None if self.hold_current_on_start else self.q_p0.copy()
         self.start_sim_t = None
         self.first_sim_t = None
+        self.startup_checked = False
         self.done_logged = False
         self.metrics = []
 
@@ -332,6 +337,24 @@ class IiwaEffortController(Node):
             if self.first_sim_t is None:
                 self.first_sim_t = now
 
+            # On first connected tick, if the arm drifted while effort_controller was booting,
+            # smoothly ramp back to q_hold with a 4s quintic instead of slamming a step torque.
+            if not self.startup_checked and self.cmd_pub.get_subscription_count() > 0:
+                self.startup_checked = True
+                max_err0 = float(np.max(np.abs(self.q_hold - self.q)))
+                if self.mode == "HOLD" and max_err0 > 0.08:
+                    T_rec = max(3.0, min(6.0, max_err0 * 3.0))
+                    self.act_quintic = (self.q.copy(), self.q_hold.copy(), T_rec)
+                    self.act_t = None
+                    self.act_T = T_rec
+                    self.act_label = f"startup_ramp({T_rec:.1f}s)"
+                    self.start_sim_t = now
+                    self.mode = "TRACK_ACTION"
+                    self.done_logged = True  # skip telemetry overwrite for startup ramp
+                    self.get_logger().info(
+                        f"Smooth startup recovery to q_hold over {T_rec:.1f}s (initial drift={max_err0:.2f}rad)"
+                    )
+
             if self.mode == "HOLD" and self.auto_start_s >= 0.0 and (now - self.first_sim_t) >= self.auto_start_s:
                 self.start_sim_t = now
                 self.mode = "TRACK_P0_P1"
@@ -349,6 +372,9 @@ class IiwaEffortController(Node):
                     qd, dqd, ddqd = self.q_p1, np.zeros(7), np.zeros(7)
                     if not self.done_logged:
                         self._finish_metrics()
+                    # Docked standby: release payload feedforward so deck rests gently on P1/P0
+                    self.m_hat = 0.0
+                    self.rho3_hat[:] = 0.0
                 else:
                     qd, dqd, ddqd = self.sample_reference(t_rel)
             else:  # TRACK_ACTION
@@ -360,6 +386,9 @@ class IiwaEffortController(Node):
                     qd, dqd, ddqd = self.q_hold, np.zeros(7), np.zeros(7)
                     if not self.done_logged:
                         self._finish_metrics(label=self.act_label)
+                    # Docked standby: release payload feedforward so deck rests gently on P1/P0
+                    self.m_hat = 0.0
+                    self.rho3_hat[:] = 0.0
                     if self.act_done_event is not None:
                         self.act_done_event.set()
                         self.act_done_event = None
@@ -397,7 +426,11 @@ class IiwaEffortController(Node):
                     payload_com=self.payload_com,
                 )
                 tau = tau_nom + Y_p * self.m_hat + kd_sigma
-                if self.cmd_pub.get_subscription_count() > 0:
+                if (
+                    mode_snap != "HOLD"
+                    and self.cmd_pub.get_subscription_count() > 0
+                    and not (mode_snap == "TRACK_ACTION" and self.act_label.startswith("startup_ramp"))
+                ):
                     dm_hat = self.k_rho * float(np.dot(Y_p, sigma))
                     self.m_hat = float(np.clip(self.m_hat + dt * dm_hat, self.rho_min, self.rho_max))
                 self.m_hat_pub.publish(Float64(data=self.m_hat))
@@ -422,7 +455,11 @@ class IiwaEffortController(Node):
                     payload_com=np.array([cx_est, cy_est, float(self.payload_com[2])]),
                 )
                 tau = tau_nom + Y_p3 @ self.rho3_hat + kd_sigma
-                if self.cmd_pub.get_subscription_count() > 0:
+                if (
+                    mode_snap != "HOLD"
+                    and self.cmd_pub.get_subscription_count() > 0
+                    and not (mode_snap == "TRACK_ACTION" and self.act_label.startswith("startup_ramp"))
+                ):
                     drho3 = self.k_rho3 * (Y_p3.T @ sigma)
                     self.rho3_hat[0] = float(np.clip(self.rho3_hat[0] + dt * drho3[0], self.rho_min, self.rho_max))
                     self.rho3_hat[1] = float(np.clip(self.rho3_hat[1] + dt * drho3[1], -self.mc_max, self.mc_max))

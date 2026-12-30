@@ -1,7 +1,8 @@
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import Command, LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import Command, LaunchConfiguration, PathJoinSubstitution, PythonExpression
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
@@ -42,6 +43,22 @@ def generate_launch_description():
                 "robot_controller": LaunchConfiguration("robot_controller"),
                 "initial_positions_file": LaunchConfiguration("initial_positions_file"),
             }.items(),
+        ),
+        # When launched in effort mode, immediately hold the raised idle pose to prevent droop during Gazebo startup.
+        Node(
+            package="iiwa_platform_description",
+            executable="iiwa_effort_controller.py",
+            name="iiwa_effort_controller",
+            condition=IfCondition(
+                PythonExpression(["'", LaunchConfiguration("command_interface"), "' == 'effort'"])
+            ),
+            parameters=[{
+                "control_law": "adaptive_3p",
+                "transfer_rho_init": 7.0,
+                "initial_hold_positions": [0.5, -0.7854, 0.0, 1.3962, 0.0, 0.6109, 0.0],
+                "log_file": "/tmp/mission_effort_last.csv",
+            }],
+            output="screen",
         ),
         Node(
             package="robot_state_publisher",

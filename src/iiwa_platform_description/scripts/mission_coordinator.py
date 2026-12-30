@@ -199,9 +199,16 @@ def navigate_p0(label, gx, gy, gyaw, initial_pose=None, timeout_s=120.0):
 
         print(f"[coordinator] Sending Nav2 goal [{label}]: ({gx:.2f}, {gy:.2f}, yaw={math.degrees(gyaw):.0f}deg)", flush=True)
         t0 = time.monotonic()
-        fut = client.send_goal_async(goal)
-        rclpy.spin_until_future_complete(node, fut, timeout_sec=10.0)
-        gh = fut.result()
+        gh = None
+        for attempt in range(1, 4):
+            goal.pose.header.stamp = node.get_clock().now().to_msg()
+            fut = client.send_goal_async(goal)
+            rclpy.spin_until_future_complete(node, fut, timeout_sec=15.0)
+            gh = fut.result()
+            if gh and gh.accepted:
+                break
+            print(f"[coordinator] Goal [{label}] attempt {attempt}/3 not accepted yet, retrying in 3s...", flush=True)
+            time.sleep(3.0)
         if not gh or not gh.accepted:
             print(f"[coordinator] Goal [{label}] rejected", flush=True)
             return False
@@ -240,20 +247,24 @@ def main():
         with open(traj_file) as f:
             p0_arm_pos = yaml.safe_load(f)["p0"]
         if use_effort:
-            effort_log = open("/tmp/mission_effort_controller.log", "w")
-            effort_proc = subprocess.Popen(
-                [
-                    "ros2", "run", "iiwa_platform_description", "iiwa_effort_controller.py",
-                    "--ros-args",
-                    "-p", "control_law:=adaptive_3p",
-                    "-p", "hold_current_on_start:=true",
-                    "-p", "transfer_rho_init:=7.0",
-                    "-p", f"trajectory_file:={traj_file}",
-                    "-p", "log_file:=/tmp/mission_effort_last.csv",
-                ],
-                stdout=effort_log, stderr=subprocess.STDOUT, start_new_session=True,
-            )
-            time.sleep(3.0)
+            actions_out = subprocess.check_output(["ros2", "action", "list"], text=True, timeout=5)
+            if "/iiwa_effort/follow_joint_trajectory" in actions_out:
+                print("[coordinator] iiwa_effort_controller already running from launch.", flush=True)
+            else:
+                effort_log = open("/tmp/mission_effort_controller.log", "w")
+                effort_proc = subprocess.Popen(
+                    [
+                        "ros2", "run", "iiwa_platform_description", "iiwa_effort_controller.py",
+                        "--ros-args",
+                        "-p", "control_law:=adaptive_3p",
+                        "-p", "hold_current_on_start:=true",
+                        "-p", "transfer_rho_init:=7.0",
+                        "-p", f"trajectory_file:={traj_file}",
+                        "-p", "log_file:=/tmp/mission_effort_last.csv",
+                    ],
+                    stdout=effort_log, stderr=subprocess.STDOUT, start_new_session=True,
+                )
+                time.sleep(3.0)
         transfer_log = open("/tmp/mission_transfer_server.log", "w")
         transfer_proc = subprocess.Popen(
             [
@@ -367,7 +378,7 @@ def main():
                 "--ros-args",
                 "-p", "transfer_p1_to_p0:=true",
                 "-p", "disembark_at_p0:=true",
-                "-p", "exit_clearance_m:=0.10",
+                "-p", "exit_clearance_m:=0.55",
             ],
             timeout_s=300.0,
         ):
@@ -391,7 +402,7 @@ def main():
         time.sleep(2.0)
         if not navigate_p0(
             "Green_charging_station", 1.205, 0.00, 0.0,
-            initial_pose=(1.45, -2.21, math.pi), timeout_s=120.0,
+            initial_pose=(1.93, -2.21, math.pi), timeout_s=120.0,
         ):
             raise RuntimeError("P0 return navigation to green station failed")
         stop_process_group(nav_proc, "P0 Nav2 (return)")

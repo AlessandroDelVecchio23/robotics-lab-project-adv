@@ -167,6 +167,7 @@ class Boarding(Node):
             return False
         result = future.result()
         if result.status == GoalStatus.STATUS_SUCCEEDED and result.result.platform_state == end_state:
+            self.platform_state = end_state
             self.get_logger().info(f"Transfer reached {target_level}")
             return True
         self.get_logger().error(result.result.message)
@@ -349,7 +350,10 @@ class Boarding(Node):
     def finish(self, success, message):
         self.drive.publish(Twist())
         self.result = success
-        (self.get_logger().info if success else self.get_logger().error)(message)
+        if success:
+            self.get_logger().info(message)
+        else:
+            self.get_logger().error(message)
 
 
 def main():

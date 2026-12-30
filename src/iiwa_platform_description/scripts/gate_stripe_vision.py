@@ -29,7 +29,7 @@ class GateStripeVision(Node):
         super().__init__("gate_stripe_vision")
         self.prompt = self.declare_parameter("prompt", "red floor marking. green floor marking.").value
         self.consistency_n = int(self.declare_parameter("consistency_frames", 2).value)
-        self.stale_timeout_s = float(self.declare_parameter("stale_timeout_s", 5.0).value)
+        self.stale_timeout_s = float(self.declare_parameter("stale_timeout_s", 15.0).value)
         self.min_period_s = float(self.declare_parameter("min_period_s", 0.5).value)
         self.active = bool(self.declare_parameter("start_active", False).value)
 

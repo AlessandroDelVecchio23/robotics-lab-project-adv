@@ -130,13 +130,13 @@ class TransferServer(Node):
         with self.lock:
             self.rover = (abs(twist.linear.x), abs(twist.angular.z), monotonic())
 
-    def at(self, target):
+    def at(self, target, pos_tol=0.055, vel_tol=0.150):
         if self.arm is None:
             return False
         positions, velocities, stamp = self.arm
         return (monotonic() - stamp < 1.5
-                and max(abs(actual - desired) for actual, desired in zip(positions, target)) < 0.035
-                and max(map(abs, velocities)) < 0.040)
+                and max(abs(actual - desired) for actual, desired in zip(positions, target)) < pos_tol
+                and max(map(abs, velocities)) < vel_tol)
 
     def publish_state(self, state):
         if self.state != state:
@@ -146,9 +146,13 @@ class TransferServer(Node):
     def refresh_dock(self):
         with self.lock:
             if not self.busy and self.state != "ERROR":
-                if self.at(self.plan["p0"]):
+                # Use wider hold hysteresis once docked so 10 kg boarding/disembarking shifts
+                # in effort mode do not falsely revoke AT_P0 / AT_P1.
+                p0_pos, p0_vel = (0.18, 0.45) if self.state == "AT_P0" else (0.055, 0.150)
+                p1_pos, p1_vel = (0.18, 0.45) if self.state == "AT_P1" else (0.055, 0.150)
+                if self.at(self.plan["p0"], p0_pos, p0_vel):
                     self.publish_state("AT_P0")
-                elif self.at(self.plan["waypoints"][-1]["positions"]):
+                elif self.at(self.plan["waypoints"][-1]["positions"], p1_pos, p1_vel):
                     self.publish_state("AT_P1")
                 else:
                     self.publish_state("UNKNOWN")

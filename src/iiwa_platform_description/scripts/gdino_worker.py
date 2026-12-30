@@ -69,8 +69,9 @@ def main():
                     "yc": round(yc, 3),
                     "aspect": round(aspect, 2),
                 })
-                # Expected floor-stripe geometry: lower portion of image, wide horizontal band.
-                if 0.52 <= yc <= 0.90 and aspect >= 3.0 and bw >= 0.25 * w:
+                # Expected foreground gate-stripe geometry: lower portion of image (yc >= 0.60,
+                # excluding the iiwa platform behind the gate at yc ~ 0.57), wide horizontal band.
+                if 0.60 <= yc <= 0.90 and aspect >= 3.0 and bw >= 0.45 * w:
                     low = str(label).lower()
                     has_red = "red" in low
                     has_green = "green" in low
