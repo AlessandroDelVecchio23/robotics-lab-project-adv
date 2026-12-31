@@ -40,7 +40,9 @@ def main():
                 break
             img_path = req["image_path"]
             ann_path = req.get("annotate_path")
-            req_prompt = req.get("prompt", prompt)
+            mode = req.get("mode", "gate_stripe")
+            default_prompt = "green light. red light." if mode == "shelf_light" else prompt
+            req_prompt = req.get("prompt", default_prompt)
 
             im = Image.open(img_path).convert("RGB")
             w, h = im.size
@@ -70,9 +72,16 @@ def main():
                     "yc": round(yc, 3),
                     "aspect": round(aspect, 2),
                 })
-                # Expected foreground gate-stripe geometry: lower portion of image (yc >= 0.60,
-                # excluding the iiwa platform behind the gate at yc ~ 0.57), wide horizontal band.
-                if 0.60 <= yc <= 0.90 and aspect >= 3.0 and bw >= 0.45 * w:
+                if mode == "shelf_light":
+                    # Status light sits to the right of the ArUco marker in the shelf crop (xc >= 0.42);
+                    # allow oblique grazing perspective (aspect >= 0.12) while excluding full-cabinet boxes.
+                    xc = 0.5 * (x1 + x2) / w
+                    geom_ok = (xc >= 0.42 and 0.12 <= aspect <= 3.5 and bw <= 0.65 * w and bh <= 0.65 * h)
+                else:
+                    # Expected foreground gate-stripe geometry: lower portion of image (yc >= 0.60,
+                    # excluding the iiwa platform behind the gate at yc ~ 0.57), wide horizontal band.
+                    geom_ok = (0.60 <= yc <= 0.90 and aspect >= 3.0 and bw >= 0.45 * w)
+                if geom_ok:
                     low = str(label).lower()
                     has_red = "red" in low
                     has_green = "green" in low
@@ -83,9 +92,11 @@ def main():
 
             best_r = max(valid_red, default=0.0)
             best_g = max(valid_green, default=0.0)
-            if best_g >= 0.40 and (best_g - best_r) >= 0.20:
+            min_thr = 0.38 if mode == "shelf_light" else 0.40
+            min_margin = 0.06 if mode == "shelf_light" else 0.20
+            if best_g >= min_thr and (best_g - best_r) >= min_margin:
                 frame_state = "GREEN"
-            elif best_r >= 0.40 and (best_r - best_g) >= 0.20:
+            elif best_r >= min_thr and (best_r - best_g) >= min_margin:
                 frame_state = "RED"
             else:
                 frame_state = "UNKNOWN"
