@@ -74,9 +74,9 @@
       </inertial>
 
       <xacro:platform_box name="deck" size="${length} ${width} ${thickness}"
-        xyz="0 0 ${-thickness/2}" rpy="0 0 0" color="0.80 0.398 0.00 1"/>
+        xyz="0 0 ${-thickness/2}" rpy="0 0 0" color="0.40 0.44 0.50 1"/>
       <xacro:platform_box name="bracket_flange" size="${plate_x} ${bracket_thickness} ${plate_z}"
-        xyz="0 ${plate_y_center} ${plate_z_center}" rpy="0 0 0" color="0.80 0.398 0.00 1"/>
+        xyz="0 ${plate_y_center} ${plate_z_center}" rpy="0 0 0" color="0.27 0.31 0.36 1"/>
       <!-- DICT_4X4_50 ID 12, including the one-cell black border. -->
       <xacro:aruco_black_run name="p0_aruco_0_0" x="0" y="${aruco_y - 0.0008}" z="${aruco_z}"
         cell="${aruco_cell}" row="0" start="0" count="6"/>

@@ -2405,12 +2405,12 @@
         <pose>-1.825 -1.010 0.001 0 0 0</pose>
         <visual name="pad_outer">
           <geometry><box><size>0.440 0.440 0.002</size></box></geometry>
-          <material><ambient>0.18 0.58 0.28 1</ambient><diffuse>0.18 0.58 0.28 1</diffuse></material>
+          <material><ambient>0.36 0.09 0.16 1</ambient><diffuse>0.36 0.09 0.16 1</diffuse></material>
         </visual>
         <visual name="pad_inner">
           <pose>0 0 0.0005 0 0 0</pose>
           <geometry><box><size>0.340 0.340 0.002</size></box></geometry>
-          <material><ambient>0.30 0.72 0.38 1</ambient><diffuse>0.30 0.72 0.38 1</diffuse></material>
+          <material><ambient>0.50 0.15 0.24 1</ambient><diffuse>0.50 0.15 0.24 1</diffuse></material>
         </visual>
       </link>
     </model>
