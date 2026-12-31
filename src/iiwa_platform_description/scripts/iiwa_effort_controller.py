@@ -112,6 +112,9 @@ class IiwaEffortController(Node):
         self.startup_checked = False
         self.done_logged = False
         self.metrics = []
+        self.hold_release_t0 = None
+        self.hold_release_m0 = 0.0
+        self.hold_release_rho3_0 = np.zeros(3, dtype=np.float64)
 
         # Active FollowJointTrajectory action state
         self.act_t = None
@@ -364,6 +367,12 @@ class IiwaEffortController(Node):
             if self.mode == "HOLD":
                 t_rel = 0.0
                 qd, dqd, ddqd = self.q_hold, np.zeros(7), np.zeros(7)
+                if self.hold_release_t0 is not None:
+                    alpha = max(0.0, 1.0 - (now - self.hold_release_t0) / 0.5)
+                    self.m_hat = self.hold_release_m0 * alpha
+                    self.rho3_hat[:] = self.hold_release_rho3_0 * alpha
+                    if alpha <= 0.0:
+                        self.hold_release_t0 = None
             elif self.mode == "TRACK_P0_P1":
                 t_rel = now - self.start_sim_t
                 if t_rel >= self.T_total:
@@ -372,9 +381,10 @@ class IiwaEffortController(Node):
                     qd, dqd, ddqd = self.q_p1, np.zeros(7), np.zeros(7)
                     if not self.done_logged:
                         self._finish_metrics()
-                    # Docked standby: release payload feedforward so deck rests gently on P1/P0
-                    self.m_hat = 0.0
-                    self.rho3_hat[:] = 0.0
+                    # Docked standby: smoothly ramp payload feedforward to zero over 0.5s
+                    self.hold_release_t0 = now
+                    self.hold_release_m0 = float(self.m_hat)
+                    self.hold_release_rho3_0 = self.rho3_hat.copy()
                 else:
                     qd, dqd, ddqd = self.sample_reference(t_rel)
             else:  # TRACK_ACTION
@@ -386,9 +396,10 @@ class IiwaEffortController(Node):
                     qd, dqd, ddqd = self.q_hold, np.zeros(7), np.zeros(7)
                     if not self.done_logged:
                         self._finish_metrics(label=self.act_label)
-                    # Docked standby: release payload feedforward so deck rests gently on P1/P0
-                    self.m_hat = 0.0
-                    self.rho3_hat[:] = 0.0
+                    # Docked standby: smoothly ramp payload feedforward to zero over 0.5s
+                    self.hold_release_t0 = now
+                    self.hold_release_m0 = float(self.m_hat)
+                    self.hold_release_rho3_0 = self.rho3_hat.copy()
                     if self.act_done_event is not None:
                         self.act_done_event.set()
                         self.act_done_event = None

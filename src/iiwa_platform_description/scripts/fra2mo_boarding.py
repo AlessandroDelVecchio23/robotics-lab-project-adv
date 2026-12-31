@@ -39,7 +39,7 @@ class Boarding(Node):
                                 [half, -half, 0], [-half, -half, 0]], dtype=np.float64)
         self.dictionary = cv2.aruco.Dictionary_get(cv2.aruco.DICT_4X4_50)
         self.detector = cv2.aruco.DetectorParameters_create()
-        self.detector.cornerRefinementMethod = cv2.aruco.CORNER_REFINE_SUBPIX
+        self.detector.cornerRefinementMethod = cv2.aruco.CORNER_REFINE_CONTOUR
         self.detector.adaptiveThreshConstant = 4
         self.calibration = None
         self.estimates = deque(maxlen=5)
@@ -167,7 +167,6 @@ class Boarding(Node):
             return False
         result = future.result()
         if result.status == GoalStatus.STATUS_SUCCEEDED and result.result.platform_state == end_state:
-            self.platform_state = end_state
             self.get_logger().info(f"Transfer reached {target_level}")
             return True
         self.get_logger().error(result.result.message)
@@ -199,7 +198,7 @@ class Boarding(Node):
                 if self.exit_yaw is not None:
                     return np.array([forward, left, 0.0])
             ok, rotation, translation = cv2.solvePnP(
-                self.square, image_points, camera, distortion, flags=cv2.SOLVEPNP_ITERATIVE)
+                self.square, image_points, camera, distortion, flags=cv2.SOLVEPNP_IPPE_SQUARE)
             if not ok or translation[2, 0] <= 0:
                 continue
             projected, _ = cv2.projectPoints(self.square, rotation, translation, camera, distortion)

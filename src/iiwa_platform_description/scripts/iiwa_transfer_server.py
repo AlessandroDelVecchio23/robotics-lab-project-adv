@@ -50,6 +50,7 @@ class TransferServer(Node):
         self.rover = None
         self.busy = False
         self.state = "UNKNOWN"
+        self.dock_miss_count = 0
         self.boarding_authorized = bool(self.declare_parameter("auto_authorize_at_p0", True).value)
         self.sync_stripe_to_state = bool(self.declare_parameter("sync_stripe_to_state", True).value)
         self.stripe_color = None
@@ -148,13 +149,18 @@ class TransferServer(Node):
             if not self.busy and self.state != "ERROR":
                 # Use wider hold hysteresis once docked so 10 kg boarding/disembarking shifts
                 # in effort mode do not falsely revoke AT_P0 / AT_P1.
-                p0_pos, p0_vel = (0.18, 0.45) if self.state == "AT_P0" else (0.055, 0.150)
-                p1_pos, p1_vel = (0.18, 0.45) if self.state == "AT_P1" else (0.055, 0.150)
+                p0_pos, p0_vel = (0.18, 2.0) if self.state == "AT_P0" else (0.055, 0.150)
+                p1_pos, p1_vel = (0.18, 2.0) if self.state == "AT_P1" else (0.055, 0.150)
                 if self.at(self.plan["p0"], p0_pos, p0_vel):
+                    self.dock_miss_count = 0
                     self.publish_state("AT_P0")
                 elif self.at(self.plan["waypoints"][-1]["positions"], p1_pos, p1_vel):
+                    self.dock_miss_count = 0
                     self.publish_state("AT_P1")
+                elif self.state in ("AT_P0", "AT_P1") and self.dock_miss_count < 2:
+                    self.dock_miss_count += 1
                 else:
+                    self.dock_miss_count = 0
                     self.publish_state("UNKNOWN")
             allowed = (not self.busy) and (self.state == "AT_P0") and self.boarding_authorized
             cur_state = self.state

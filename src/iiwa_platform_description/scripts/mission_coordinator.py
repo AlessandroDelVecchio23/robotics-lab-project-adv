@@ -60,7 +60,7 @@ def wait_nav2_active(timeout_s=45.0):
         try:
             s1 = subprocess.check_output(["ros2", "lifecycle", "get", "/amcl"], text=True, timeout=3).strip()
             s2 = subprocess.check_output(["ros2", "lifecycle", "get", "/bt_navigator"], text=True, timeout=3).strip()
-            if "active" in s1 and "active" in s2:
+            if s1.startswith("active") and s2.startswith("active"):
                 print(f"[coordinator] Nav2 ready: amcl=[{s1}] bt_navigator=[{s2}]", flush=True)
                 return True
         except Exception:
