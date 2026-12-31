@@ -17,6 +17,7 @@ from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
 
 
 def main():
+    torch.set_num_threads(int(os.environ.get("GDINO_NUM_THREADS", "2")))
     model_id = os.environ.get("GDINO_MODEL", "IDEA-Research/grounding-dino-tiny")
     prompt = os.environ.get("GDINO_PROMPT", "red floor marking. green floor marking.")
     shortest = int(os.environ.get("GDINO_SHORTEST_EDGE", "320"))
