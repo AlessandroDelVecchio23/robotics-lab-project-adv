@@ -2415,55 +2415,53 @@
       </link>
     </model>
 
-    <!-- Tubular safety fence enclosing the P0 iiwa corner (x in [-2.02, -0.275], y in [+0.60, +2.30])
-         with a single 0.76 m access gate centered on the P0 boarding axis y=+1.20.
-         Mid rail sits at z=0.184 m (Fra2mo LiDAR plane) for continuous detection; max height 0.285 m stays below P1. -->
+    <!-- Tubular safety fence enclosing the P0 iiwa corner (x in [-2.02, -0.90], y in [+0.43, +2.30]),
+         connecting flush into the protruding p1_landing corner (-0.90, +0.43), with a single 0.76 m access gate
+         centered on the P0 boarding axis y=+1.20.
+         Upper rail sits at z=0.215 m (exact Fra2mo laser_frame height: 0.059+0.125+0.031) for continuous LiDAR detection. -->
     <model name="p0_iiwa_fence">
       <static>true</static>
       <pose>2.207059 -0.630892 0 0 0 0.600</pose>
       <link name="fence_body">
-        <!-- Vertical posts (radius 0.022 m, height 0.285 m) -->
-        <collision name="post_e1_c"><pose>-0.300 0.600 0.1425 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.285</length></cylinder></geometry></collision>
-        <visual name="post_e1_v"><pose>-0.300 0.600 0.1425 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.285</length></cylinder></geometry><material><ambient>0.22 0.24 0.27 1</ambient><diffuse>0.28 0.30 0.34 1</diffuse></material></visual>
+        <!-- Vertical posts (radius 0.022 m, height 0.270 m) -->
+        <collision name="post_e1_c"><pose>-0.920 0.430 0.135 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.270</length></cylinder></geometry></collision>
+        <visual name="post_e1_v"><pose>-0.920 0.430 0.135 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.270</length></cylinder></geometry><material><ambient>0.22 0.24 0.27 1</ambient><diffuse>0.28 0.30 0.34 1</diffuse></material></visual>
 
-        <collision name="post_e2_c"><pose>-0.880 0.600 0.1425 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.285</length></cylinder></geometry></collision>
-        <visual name="post_e2_v"><pose>-0.880 0.600 0.1425 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.285</length></cylinder></geometry><material><ambient>0.22 0.24 0.27 1</ambient><diffuse>0.28 0.30 0.34 1</diffuse></material></visual>
+        <collision name="post_e2_c"><pose>-1.470 0.430 0.135 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.270</length></cylinder></geometry></collision>
+        <visual name="post_e2_v"><pose>-1.470 0.430 0.135 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.270</length></cylinder></geometry><material><ambient>0.22 0.24 0.27 1</ambient><diffuse>0.28 0.30 0.34 1</diffuse></material></visual>
 
-        <collision name="post_e3_c"><pose>-1.450 0.600 0.1425 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.285</length></cylinder></geometry></collision>
-        <visual name="post_e3_v"><pose>-1.450 0.600 0.1425 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.285</length></cylinder></geometry><material><ambient>0.22 0.24 0.27 1</ambient><diffuse>0.28 0.30 0.34 1</diffuse></material></visual>
+        <collision name="post_corner_c"><pose>-2.020 0.430 0.135 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.270</length></cylinder></geometry></collision>
+        <visual name="post_corner_v"><pose>-2.020 0.430 0.135 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.270</length></cylinder></geometry><material><ambient>0.22 0.24 0.27 1</ambient><diffuse>0.28 0.30 0.34 1</diffuse></material></visual>
 
-        <collision name="post_corner_c"><pose>-2.020 0.600 0.1425 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.285</length></cylinder></geometry></collision>
-        <visual name="post_corner_v"><pose>-2.020 0.600 0.1425 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.285</length></cylinder></geometry><material><ambient>0.22 0.24 0.27 1</ambient><diffuse>0.28 0.30 0.34 1</diffuse></material></visual>
+        <collision name="post_gate_r_c"><pose>-2.020 0.820 0.135 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.270</length></cylinder></geometry></collision>
+        <visual name="post_gate_r_v"><pose>-2.020 0.820 0.135 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.270</length></cylinder></geometry><material><ambient>0.85 0.65 0.08 1</ambient><diffuse>0.92 0.72 0.10 1</diffuse></material></visual>
 
-        <collision name="post_gate_r_c"><pose>-2.020 0.820 0.1425 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.285</length></cylinder></geometry></collision>
-        <visual name="post_gate_r_v"><pose>-2.020 0.820 0.1425 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.285</length></cylinder></geometry><material><ambient>0.85 0.65 0.08 1</ambient><diffuse>0.92 0.72 0.10 1</diffuse></material></visual>
+        <collision name="post_gate_l_c"><pose>-2.020 1.580 0.135 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.270</length></cylinder></geometry></collision>
+        <visual name="post_gate_l_v"><pose>-2.020 1.580 0.135 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.270</length></cylinder></geometry><material><ambient>0.85 0.65 0.08 1</ambient><diffuse>0.92 0.72 0.10 1</diffuse></material></visual>
 
-        <collision name="post_gate_l_c"><pose>-2.020 1.580 0.1425 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.285</length></cylinder></geometry></collision>
-        <visual name="post_gate_l_v"><pose>-2.020 1.580 0.1425 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.285</length></cylinder></geometry><material><ambient>0.85 0.65 0.08 1</ambient><diffuse>0.92 0.72 0.10 1</diffuse></material></visual>
+        <collision name="post_wall_l_c"><pose>-2.020 2.280 0.135 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.270</length></cylinder></geometry></collision>
+        <visual name="post_wall_l_v"><pose>-2.020 2.280 0.135 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.270</length></cylinder></geometry><material><ambient>0.22 0.24 0.27 1</ambient><diffuse>0.28 0.30 0.34 1</diffuse></material></visual>
 
-        <collision name="post_wall_l_c"><pose>-2.020 2.280 0.1425 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.285</length></cylinder></geometry></collision>
-        <visual name="post_wall_l_v"><pose>-2.020 2.280 0.1425 0 0 0</pose><geometry><cylinder><radius>0.022</radius><length>0.285</length></cylinder></geometry><material><ambient>0.22 0.24 0.27 1</ambient><diffuse>0.28 0.30 0.34 1</diffuse></material></visual>
+        <!-- East tubular rails along X (x in [-2.020, -0.900], y=0.430, length=1.120 m, flush with p0_landing_north_wall) -->
+        <collision name="rail_e_low_c"><pose>-1.460 0.430 0.135 0 1.5707963 0</pose><geometry><cylinder><radius>0.020</radius><length>1.120</length></cylinder></geometry></collision>
+        <visual name="rail_e_low_v"><pose>-1.460 0.430 0.135 0 1.5707963 0</pose><geometry><cylinder><radius>0.020</radius><length>1.120</length></cylinder></geometry><material><ambient>0.85 0.65 0.08 1</ambient><diffuse>0.92 0.72 0.10 1</diffuse></material></visual>
 
-        <!-- East tubular rails along X (x in [-2.020, -0.275], y=0.600, length=1.745 m) -->
-        <collision name="rail_e_mid_c"><pose>-1.1475 0.600 0.184 0 1.5707963 0</pose><geometry><cylinder><radius>0.018</radius><length>1.745</length></cylinder></geometry></collision>
-        <visual name="rail_e_mid_v"><pose>-1.1475 0.600 0.184 0 1.5707963 0</pose><geometry><cylinder><radius>0.018</radius><length>1.745</length></cylinder></geometry><material><ambient>0.85 0.65 0.08 1</ambient><diffuse>0.92 0.72 0.10 1</diffuse></material></visual>
+        <collision name="rail_e_lidar_c"><pose>-1.460 0.430 0.215 0 1.5707963 0</pose><geometry><cylinder><radius>0.020</radius><length>1.120</length></cylinder></geometry></collision>
+        <visual name="rail_e_lidar_v"><pose>-1.460 0.430 0.215 0 1.5707963 0</pose><geometry><cylinder><radius>0.020</radius><length>1.120</length></cylinder></geometry><material><ambient>0.85 0.65 0.08 1</ambient><diffuse>0.92 0.72 0.10 1</diffuse></material></visual>
 
-        <collision name="rail_e_top_c"><pose>-1.1475 0.600 0.265 0 1.5707963 0</pose><geometry><cylinder><radius>0.018</radius><length>1.745</length></cylinder></geometry></collision>
-        <visual name="rail_e_top_v"><pose>-1.1475 0.600 0.265 0 1.5707963 0</pose><geometry><cylinder><radius>0.018</radius><length>1.745</length></cylinder></geometry><material><ambient>0.85 0.65 0.08 1</ambient><diffuse>0.92 0.72 0.10 1</diffuse></material></visual>
+        <!-- South-right tubular rails along Y (x=-2.020, y in [0.430, 0.820], length=0.390 m) -->
+        <collision name="rail_sr_low_c"><pose>-2.020 0.625 0.135 1.5707963 0 0</pose><geometry><cylinder><radius>0.020</radius><length>0.390</length></cylinder></geometry></collision>
+        <visual name="rail_sr_low_v"><pose>-2.020 0.625 0.135 1.5707963 0 0</pose><geometry><cylinder><radius>0.020</radius><length>0.390</length></cylinder></geometry><material><ambient>0.85 0.65 0.08 1</ambient><diffuse>0.92 0.72 0.10 1</diffuse></material></visual>
 
-        <!-- South-right tubular rails along Y (x=-2.020, y in [0.600, 0.820], length=0.220 m) -->
-        <collision name="rail_sr_mid_c"><pose>-2.020 0.710 0.184 1.5707963 0 0</pose><geometry><cylinder><radius>0.018</radius><length>0.220</length></cylinder></geometry></collision>
-        <visual name="rail_sr_mid_v"><pose>-2.020 0.710 0.184 1.5707963 0 0</pose><geometry><cylinder><radius>0.018</radius><length>0.220</length></cylinder></geometry><material><ambient>0.85 0.65 0.08 1</ambient><diffuse>0.92 0.72 0.10 1</diffuse></material></visual>
-
-        <collision name="rail_sr_top_c"><pose>-2.020 0.710 0.265 1.5707963 0 0</pose><geometry><cylinder><radius>0.018</radius><length>0.220</length></cylinder></geometry></collision>
-        <visual name="rail_sr_top_v"><pose>-2.020 0.710 0.265 1.5707963 0 0</pose><geometry><cylinder><radius>0.018</radius><length>0.220</length></cylinder></geometry><material><ambient>0.85 0.65 0.08 1</ambient><diffuse>0.92 0.72 0.10 1</diffuse></material></visual>
+        <collision name="rail_sr_lidar_c"><pose>-2.020 0.625 0.215 1.5707963 0 0</pose><geometry><cylinder><radius>0.020</radius><length>0.390</length></cylinder></geometry></collision>
+        <visual name="rail_sr_lidar_v"><pose>-2.020 0.625 0.215 1.5707963 0 0</pose><geometry><cylinder><radius>0.020</radius><length>0.390</length></cylinder></geometry><material><ambient>0.85 0.65 0.08 1</ambient><diffuse>0.92 0.72 0.10 1</diffuse></material></visual>
 
         <!-- South-left tubular rails along Y (x=-2.020, y in [1.580, 2.300], length=0.720 m) -->
-        <collision name="rail_sl_mid_c"><pose>-2.020 1.940 0.184 1.5707963 0 0</pose><geometry><cylinder><radius>0.018</radius><length>0.720</length></cylinder></geometry></collision>
-        <visual name="rail_sl_mid_v"><pose>-2.020 1.940 0.184 1.5707963 0 0</pose><geometry><cylinder><radius>0.018</radius><length>0.720</length></cylinder></geometry><material><ambient>0.85 0.65 0.08 1</ambient><diffuse>0.92 0.72 0.10 1</diffuse></material></visual>
+        <collision name="rail_sl_low_c"><pose>-2.020 1.940 0.135 1.5707963 0 0</pose><geometry><cylinder><radius>0.020</radius><length>0.720</length></cylinder></geometry></collision>
+        <visual name="rail_sl_low_v"><pose>-2.020 1.940 0.135 1.5707963 0 0</pose><geometry><cylinder><radius>0.020</radius><length>0.720</length></cylinder></geometry><material><ambient>0.85 0.65 0.08 1</ambient><diffuse>0.92 0.72 0.10 1</diffuse></material></visual>
 
-        <collision name="rail_sl_top_c"><pose>-2.020 1.940 0.265 1.5707963 0 0</pose><geometry><cylinder><radius>0.018</radius><length>0.720</length></cylinder></geometry></collision>
-        <visual name="rail_sl_top_v"><pose>-2.020 1.940 0.265 1.5707963 0 0</pose><geometry><cylinder><radius>0.018</radius><length>0.720</length></cylinder></geometry><material><ambient>0.85 0.65 0.08 1</ambient><diffuse>0.92 0.72 0.10 1</diffuse></material></visual>
+        <collision name="rail_sl_lidar_c"><pose>-2.020 1.940 0.215 1.5707963 0 0</pose><geometry><cylinder><radius>0.020</radius><length>0.720</length></cylinder></geometry></collision>
+        <visual name="rail_sl_lidar_v"><pose>-2.020 1.940 0.215 1.5707963 0 0</pose><geometry><cylinder><radius>0.020</radius><length>0.720</length></cylinder></geometry><material><ambient>0.85 0.65 0.08 1</ambient><diffuse>0.92 0.72 0.10 1</diffuse></material></visual>
       </link>
     </model>
 
